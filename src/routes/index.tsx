@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Box, Fan, BatteryFull, Cpu, Radio, Compass, Camera, Puzzle, Cable, Gamepad2, Wrench, type LucideIcon } from "lucide-react";
 import partsData from "@/data/parts.json";
 
 type Part = {
@@ -25,6 +26,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const catIcon: Record<string, LucideIcon> = {
+  기체: Box, 추진: Fan, 전원: BatteryFull, 제어: Cpu, 통신: Radio, 항법: Compass,
+  영상: Camera, 확장: Puzzle, 조립: Cable, 지상장비: Gamepad2, 공구: Wrench,
+};
+function PartPhoto({ p, big, onClick }: { p: Part; big?: boolean; onClick?: () => void }) {
+  const Icon = catIcon[p.cat] ?? Box;
+  return (
+    <button type="button" onClick={onClick} className={`mb-2 flex w-full flex-col items-center justify-center gap-1 rounded-md bg-muted text-primary ${big ? "h-40" : "h-24"}`}>
+      <Icon className={big ? "h-14 w-14" : "h-9 w-9"} strokeWidth={1.5} />
+      <span className="font-mono text-xs text-muted-foreground">{p.spec.split(",")[0]}</span>
+    </button>
+  );
+}
+
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button onClick={onClick}
@@ -41,17 +56,29 @@ function Index() {
   const [inStock, setInStock] = useState(false);
   const [open, setOpen] = useState<Part | null>(null);
   const [list, setList] = useState<Record<string, number>>({});
+  const [stocks, setStocks] = useState<Record<string, number>>({});
+  useEffect(() => { try { setStocks(JSON.parse(localStorage.getItem("drone-stocks") || "{}")); } catch {} }, []);
+  const stockOf = (p: Part) => stocks[p.id] ?? p.stock;
+  const recordStock = (id: string, n: number) => setStocks((s) => {
+    const c = { ...s, [id]: Math.max(0, n) }; localStorage.setItem("drone-stocks", JSON.stringify(c)); return c;
+  });
+  const alternatives = (p: Part) => parts.filter((x) => x.type === p.type && x.id !== p.id && stockOf(x) > 0);
+  const exact = useMemo(() => {
+    const t = q.trim().toUpperCase().replace(/\s+/g, "");
+    if (t.length < 3) return null;
+    return parts.find((p) => p.model.toUpperCase() === t || p.id.toUpperCase() === t || p.model.toUpperCase().endsWith(t)) ?? null;
+  }, [q]);
 
   const filtered = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return parts.filter((p) => {
       if (cat && p.cat !== cat) return false;
       if (need && p.need !== need) return false;
-      if (inStock && p.stock <= 0) return false;
+      if (inStock && stockOf(p) <= 0) return false;
       const hay = `${p.id} ${p.name} ${p.model} ${p.spec} ${p.kw} ${p.cat}`.toLowerCase();
       return words.every((w) => hay.includes(w));
     });
-  }, [q, cat, need, inStock]);
+  }, [q, cat, need, inStock, stocks]);
 
   const listItems = parts.filter((p) => list[p.id]);
   const total = listItems.reduce((s, p) => s + p.price * (list[p.id] ?? 0), 0);
@@ -67,7 +94,7 @@ function Index() {
           <h1 className="mt-1 text-3xl font-bold text-foreground">드론 부품 찾기</h1>
           <p className="mt-1 text-sm text-muted-foreground">부품 {parts.length}종 · 모든 모델·규격·단가는 시연용 가상 데이터이며 호환성을 보증하지 않습니다.</p>
           <input value={q} onChange={(e) => setQ(e.target.value)} autoFocus
-            placeholder="부품명, 규격, 키워드로 검색 (예: 모터 2306, 배터리 4S, frame)"
+            placeholder="모델 번호(예: 001-03, DEMO-010-02) 또는 부품명·규격·키워드"
             className="mt-4 w-full rounded-lg border border-input bg-background px-4 py-3 text-base text-foreground outline-none focus:ring-2 focus:ring-ring" />
           <div className="mt-3 flex flex-wrap gap-2">
             <Chip active={!cat} onClick={() => setCat(null)}>전체</Chip>
@@ -85,10 +112,18 @@ function Index() {
 
       <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[1fr_340px]">
         <section>
+          {exact && (
+            <button onClick={() => setOpen(exact)} className="mb-4 w-full rounded-lg border-2 border-primary bg-card p-4 text-left">
+              <p className="text-xs text-primary">모델 바로 찾기 — 눌러서 재고 확인</p>
+              <p className="font-semibold text-foreground">{exact.model} · {exact.name}</p>
+              <p className="text-sm text-muted-foreground">{exact.spec} · 위치 {exact.loc} · 재고 {stockOf(exact)}{exact.unit}</p>
+            </button>
+          )}
           <p className="mb-3 text-sm text-muted-foreground">검색 결과 {filtered.length}개</p>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((p) => (
               <article key={p.id} className="flex flex-col rounded-lg border border-border bg-card p-4">
+                <PartPhoto p={p} onClick={() => setOpen(p)} />
                 <div className="flex items-center justify-between text-xs">
                   <span className="rounded bg-secondary px-2 py-0.5 text-secondary-foreground">{p.cat}</span>
                   <span className={p.need === "필수" ? "font-semibold text-primary" : "text-muted-foreground"}>{p.need}</span>
@@ -101,8 +136,8 @@ function Index() {
                 <div className="mt-auto flex items-end justify-between pt-3">
                   <div>
                     <p className="font-semibold text-foreground">{won(p.price)}</p>
-                    <p className={`text-xs ${p.stock > 0 ? "text-muted-foreground" : "text-destructive"}`}>
-                      {p.stock > 0 ? `재고 ${p.stock}${p.unit} · ${p.loc}` : "재고 없음"}
+                    <p className={`text-xs ${stockOf(p) > 0 ? "text-muted-foreground" : "text-destructive"}`}>
+                      {stockOf(p) > 0 ? `재고 ${stockOf(p)}${p.unit} · ${p.loc}` : `재고 없음 · 대체 ${alternatives(p).length}개`}
                     </p>
                   </div>
                   <button onClick={() => add(p.id)} className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90">
@@ -152,17 +187,43 @@ function Index() {
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4" onClick={() => setOpen(null)}>
           <div className="w-full max-w-lg rounded-lg bg-card p-6" onClick={(e) => e.stopPropagation()}>
-            <p className="text-xs text-muted-foreground">{open.id} · {open.cat} · {open.need}</p>
+            <PartPhoto p={open} big />
+            <p className="mt-3 text-xs text-muted-foreground">{open.id} · {open.cat} · {open.need}</p>
             <h2 className="mt-1 text-xl font-bold text-foreground">{open.name}</h2>
             <p className="font-mono text-sm text-muted-foreground">{open.model}</p>
             <dl className="mt-4 grid grid-cols-[100px_1fr] gap-y-2 text-sm">
               <dt className="text-muted-foreground">규격</dt><dd className="text-foreground">{open.spec}</dd>
               <dt className="text-muted-foreground">조립 수량</dt><dd className="text-foreground">{open.qty} {open.unit}</dd>
               <dt className="text-muted-foreground">단가</dt><dd className="text-foreground">{won(open.price)}</dd>
-              <dt className="text-muted-foreground">재고</dt><dd className="text-foreground">{open.stock} {open.unit}</dd>
               <dt className="text-muted-foreground">보관 위치</dt><dd className="text-foreground">{open.loc}</dd>
               <dt className="text-muted-foreground">호환 확인</dt><dd className="text-foreground">{open.compat}</dd>
             </dl>
+            <div className="mt-4 rounded-lg bg-secondary p-3">
+              <p className="text-sm font-semibold text-secondary-foreground">재고 확인 · 보관 위치 {open.loc}</p>
+              <p className="text-xs text-muted-foreground">선반에서 실제 개수를 세고 숫자를 기록하세요. 없으면 0.</p>
+              <div className="mt-2 flex items-center gap-2">
+                <button className="h-9 w-9 rounded border border-border bg-card" onClick={() => recordStock(open.id, stockOf(open) - 1)}>−</button>
+                <input type="number" min={0} value={stockOf(open)} onChange={(e) => recordStock(open.id, Number(e.target.value) || 0)}
+                  className="h-9 w-20 rounded border border-input bg-card text-center text-foreground" aria-label="재고 수량" />
+                <button className="h-9 w-9 rounded border border-border bg-card" onClick={() => recordStock(open.id, stockOf(open) + 1)}>+</button>
+                <span className="text-sm text-foreground">{open.unit}</span>
+                <button className="ml-auto rounded border border-destructive px-2 py-1 text-xs text-destructive" onClick={() => recordStock(open.id, 0)}>없음</button>
+              </div>
+              {stockOf(open) === 0 && (
+                <div className="mt-3">
+                  <p className="text-sm font-semibold text-destructive">재고 없음 → 대체 가능한 부품 (재고 있음)</p>
+                  {alternatives(open).length === 0 ? <p className="text-xs text-muted-foreground">같은 종류 중 재고 있는 모델이 없습니다.</p> : (
+                    <ul className="mt-1 space-y-1">
+                      {alternatives(open).map((p) => (
+                        <li key={p.id}><button onClick={() => setOpen(p)} className="w-full rounded border border-border bg-card px-2 py-1 text-left text-xs text-foreground hover:bg-accent">
+                          {p.model} · {p.spec} · 재고 {stockOf(p)} · {p.loc}</button></li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="mt-1 text-xs text-muted-foreground">규격이 달라 호환 확인 필요: {open.compat}</p>
+                </div>
+              )}
+            </div>
             <p className="mt-4 text-xs text-muted-foreground">같은 종류의 다른 모델</p>
             <div className="mt-1 flex flex-wrap gap-1">
               {parts.filter((p) => p.type === open.type && p.id !== open.id).map((p) => (
