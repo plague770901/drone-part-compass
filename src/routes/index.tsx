@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Box, Fan, BatteryFull, Cpu, Radio, Compass, Camera, Puzzle, Cable, Gamepad2, Wrench, type LucideIcon } from "lucide-react";
+import { loadAllPhotos, savePhoto, deletePhoto, resizeImage } from "@/lib/photo-store";
+import propellerPhoto from "@/assets/propeller_black_box.jpg.asset.json";
 import partsData from "@/data/parts.json";
 
 type Part = {
@@ -10,6 +12,7 @@ type Part = {
 const parts = partsData as Part[];
 const cats = Array.from(new Set(parts.map((p) => p.cat)));
 const needs = Array.from(new Set(parts.map((p) => p.need)));
+const builtInPhotos: Record<string, string> = { "DP-007-04": propellerPhoto.url };
 const won = (n: number) => n.toLocaleString("ko-KR") + "원";
 
 export const Route = createFileRoute("/")({
@@ -30,8 +33,13 @@ const catIcon: Record<string, LucideIcon> = {
   기체: Box, 추진: Fan, 전원: BatteryFull, 제어: Cpu, 통신: Radio, 항법: Compass,
   영상: Camera, 확장: Puzzle, 조립: Cable, 지상장비: Gamepad2, 공구: Wrench,
 };
-function PartPhoto({ p, big, onClick }: { p: Part; big?: boolean; onClick?: () => void }) {
+function PartPhoto({ p, big, onClick, src }: { p: Part; big?: boolean; onClick?: () => void; src?: string | undefined }) {
   const Icon = catIcon[p.cat] ?? Box;
+  if (src) return (
+    <button type="button" onClick={onClick} className={`mb-2 block w-full overflow-hidden rounded-md bg-muted ${big ? "h-56" : "h-32"}`}>
+      <img src={src} alt={`${p.name} ${p.model} 사진`} className="h-full w-full object-contain" />
+    </button>
+  );
   return (
     <button type="button" onClick={onClick} className={`mb-2 flex w-full flex-col items-center justify-center gap-1 rounded-md bg-muted text-primary ${big ? "h-40" : "h-24"}`}>
       <Icon className={big ? "h-14 w-14" : "h-9 w-9"} strokeWidth={1.5} />
@@ -58,6 +66,19 @@ function Index() {
   const [list, setList] = useState<Record<string, number>>({});
   const [stocks, setStocks] = useState<Record<string, number>>({});
   useEffect(() => { try { setStocks(JSON.parse(localStorage.getItem("drone-stocks") || "{}")); } catch {} }, []);
+  const [photos, setPhotos] = useState<Record<string, string>>({});
+  useEffect(() => { loadAllPhotos().then(setPhotos).catch(() => {}); }, []);
+  const photoOf = (p: Part) => (p.id in photos ? photos[p.id] : builtInPhotos[p.id]) || undefined;
+  const uploadPhoto = async (id: string, file?: File) => {
+    if (!file) return;
+    try { const d = await resizeImage(file); await savePhoto(id, d); setPhotos((x) => ({ ...x, [id]: d })); }
+    catch { alert("사진을 불러오지 못했습니다. JPG/PNG 파일을 선택해 주세요."); }
+  };
+  const removePhoto = async (id: string) => {
+    if (!confirm("이 부품 사진을 삭제할까요?")) return;
+    if (builtInPhotos[id]) { await savePhoto(id, ""); setPhotos((x) => ({ ...x, [id]: "" })); }
+    else { await deletePhoto(id); setPhotos((x) => { const c = { ...x }; delete c[id]; return c; }); }
+  };
   const stockOf = (p: Part) => stocks[p.id] ?? p.stock;
   const recordStock = (id: string, n: number) => setStocks((s) => {
     const c = { ...s, [id]: Math.max(0, n) }; localStorage.setItem("drone-stocks", JSON.stringify(c)); return c;
@@ -123,7 +144,7 @@ function Index() {
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((p) => (
               <article key={p.id} className="flex flex-col rounded-lg border border-border bg-card p-4">
-                <PartPhoto p={p} onClick={() => setOpen(p)} />
+                <PartPhoto p={p} src={photoOf(p)} onClick={() => setOpen(p)} />
                 <div className="flex items-center justify-between text-xs">
                   <span className="rounded bg-secondary px-2 py-0.5 text-secondary-foreground">{p.cat}</span>
                   <span className={p.need === "필수" ? "font-semibold text-primary" : "text-muted-foreground"}>{p.need}</span>
@@ -187,7 +208,15 @@ function Index() {
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4" onClick={() => setOpen(null)}>
           <div className="w-full max-w-lg rounded-lg bg-card p-6" onClick={(e) => e.stopPropagation()}>
-            <PartPhoto p={open} big />
+            <PartPhoto p={open} big src={photoOf(open)} />
+            <div className="flex flex-wrap gap-2">
+              <label className="cursor-pointer rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">
+                {photoOf(open) ? "사진 교체" : "사진 올리기"}
+                <input type="file" accept="image/*" className="sr-only" aria-label="부품 사진 파일"
+                  onChange={(e) => { uploadPhoto(open.id, e.target.files?.[0]); e.target.value = ""; }} />
+              </label>
+              {photoOf(open) && <button onClick={() => removePhoto(open.id)} className="rounded-md border border-destructive px-3 py-1.5 text-sm text-destructive">사진 삭제</button>}
+            </div>
             <p className="mt-3 text-xs text-muted-foreground">{open.id} · {open.cat} · {open.need}</p>
             <h2 className="mt-1 text-xl font-bold text-foreground">{open.name}</h2>
             <p className="font-mono text-sm text-muted-foreground">{open.model}</p>
