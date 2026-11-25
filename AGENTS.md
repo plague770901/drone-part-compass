@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Shared inventory uses Lovable Cloud Auth, private photo storage, and authenticated server functions so stock and photo permissions are enforced on shared data rather than trusted browser state.
