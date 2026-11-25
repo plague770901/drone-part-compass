@@ -43,6 +43,13 @@
       "when": 1795589474106,
       "tag": "0005_weekly_inventory_summaries",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795589668991,
+      "tag": "0006_allow_automatic_weekly_summary",
+      "breakpoints": true
     }
   ]
 }

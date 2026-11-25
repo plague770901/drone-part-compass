@@ -34,10 +34,10 @@ export function WeeklySummary() {
       </div>
       {isLoading ? <p className="mt-2 text-sm text-muted-foreground">불러오는 중…</p> : data ? (
         <div className="mt-2 rounded-md border border-border bg-background p-3">
-          <p className="text-xs text-muted-foreground">{fmt(data.period_start)} ~ {fmt(data.period_end)} · 변경 {data.change_count}건{stale && " · 일주일이 지나 새 요약을 권장합니다"}</p>
+          <p className="text-xs text-muted-foreground">{fmt(data.period_start)} ~ {fmt(data.period_end)} · 변경 {data.change_count}건 · {data.is_automatic ? "자동 생성" : "직접 생성"}{stale && " · 일주일이 지나 새 요약을 권장합니다"}</p>
           <p className="mt-2 whitespace-pre-wrap text-sm text-foreground">{data.summary}</p>
         </div>
-      ) : <p className="mt-2 text-sm text-muted-foreground">아직 요약이 없습니다. 지난 7일간 변경 내역을 AI로 요약해 보세요.</p>}
+      ) : <p className="mt-2 text-sm text-muted-foreground">아직 요약이 없습니다. 매주 월요일 오전 9시에 자동으로 만들어지며, 지금 바로 만들 수도 있습니다.</p>}
     </div>
   );
 }
