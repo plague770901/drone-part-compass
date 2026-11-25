@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { loadAllPhotos, resizeImage } from "@/lib/photo-store";
 import { inventoryQueryOptions } from "@/lib/inventory-query";
 import { importLocalStocks, saveSharedPhoto, saveSharedStock, updateEmployeeRole, updateMyProfile } from "@/lib/inventory.functions";
+import { WeeklySummary } from "@/components/WeeklySummary";
 import { canManageMembers, isValidStockQuantity } from "@/lib/permissions";
 import { supabase } from "@/integrations/supabase/client";
 import propellerPhoto from "@/assets/propeller_black_box.jpg.asset.json";
@@ -468,6 +469,7 @@ function InventoryPage() {
                 </ul>
               </div>
             )}
+            {canManageMembers(data.profile.role) && <WeeklySummary />}
             <div className="mt-6 flex justify-end"><button onClick={() => setAccountOpen(false)} className="rounded-md border border-border px-4 py-2 text-sm text-foreground">닫기</button></div>
           </section>
         </div>

@@ -41,6 +41,36 @@ export type Database = {
         }
         Relationships: []
       }
+      inventory_weekly_summaries: {
+        Row: {
+          change_count: number
+          created_at: string
+          created_by: string
+          id: string
+          period_end: string
+          period_start: string
+          summary: string
+        }
+        Insert: {
+          change_count: number
+          created_at?: string
+          created_by: string
+          id?: string
+          period_end: string
+          period_start: string
+          summary: string
+        }
+        Update: {
+          change_count?: number
+          created_at?: string
+          created_by?: string
+          id?: string
+          period_end?: string
+          period_start?: string
+          summary?: string
+        }
+        Relationships: []
+      }
       part_inventory: {
         Row: {
           part_id: string

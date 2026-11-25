@@ -31,3 +31,4 @@ use the editor.
 
 ## Application architecture
 - Shared inventory uses Lovable Cloud Auth, private photo storage, and authenticated server functions so stock and photo permissions are enforced on shared data rather than trusted browser state.
+- Weekly inventory summaries are generated on demand by an admin-only server function via Lovable AI Gateway and stored in inventory_weekly_summaries, so no background job or extra cost runs unattended.

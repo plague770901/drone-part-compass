@@ -29,6 +29,20 @@
       "when": 1795589161108,
       "tag": "0003_restrict_profile_reads_to_self_and_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795589403048,
+      "tag": "0004_fix_stock_save_conflict",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795589474106,
+      "tag": "0005_weekly_inventory_summaries",
+      "breakpoints": true
     }
   ]
 }
