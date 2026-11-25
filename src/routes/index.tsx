@@ -3,6 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Box, Fan, BatteryFull, Cpu, Radio, Compass, Camera, Puzzle, Cable, Gamepad2, Wrench, type LucideIcon } from "lucide-react";
 import { loadAllPhotos, savePhoto, deletePhoto, resizeImage } from "@/lib/photo-store";
 import propellerPhoto from "@/assets/propeller_black_box.jpg.asset.json";
+import p0414 from "@/assets/propeller_max0414_white.jpg.asset.json";
+import p0415 from "@/assets/propeller_max0415_orange.jpg.asset.json";
+import p0416 from "@/assets/propeller_max0416_green.jpg.asset.json";
+import p3011 from "@/assets/propeller_3011_cw_ccw.jpg.asset.json";
 import partsData from "@/data/parts.json";
 
 type Part = {
@@ -12,7 +16,10 @@ type Part = {
 const parts = partsData as Part[];
 const cats = Array.from(new Set(parts.map((p) => p.cat)));
 const needs = Array.from(new Set(parts.map((p) => p.need)));
-const builtInPhotos: Record<string, string> = { "DP-007-04": propellerPhoto.url };
+const builtInPhotos: Record<string, string> = {
+  "DP-007-01": p0414.url, "DP-007-02": p0415.url, "DP-007-03": p0416.url,
+  "DP-007-04": propellerPhoto.url, "DP-007-05": p3011.url,
+};
 const won = (n: number) => n.toLocaleString("ko-KR") + "원";
 
 export const Route = createFileRoute("/")({
