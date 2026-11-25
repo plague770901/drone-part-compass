@@ -161,6 +161,54 @@ export type Database = {
         }
         Relationships: []
       }
+      work_tasks: {
+        Row: {
+          assignee: string | null
+          category: string
+          created_at: string
+          created_by: string
+          due_date: string
+          id: string
+          next_action: string | null
+          note: string | null
+          priority: string
+          start_date: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assignee?: string | null
+          category?: string
+          created_at?: string
+          created_by?: string
+          due_date: string
+          id?: string
+          next_action?: string | null
+          note?: string | null
+          priority?: string
+          start_date?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assignee?: string | null
+          category?: string
+          created_at?: string
+          created_by?: string
+          due_date?: string
+          id?: string
+          next_action?: string | null
+          note?: string | null
+          priority?: string
+          start_date?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

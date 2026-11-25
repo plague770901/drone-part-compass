@@ -32,3 +32,4 @@ use the editor.
 ## Application architecture
 - Shared inventory uses Lovable Cloud Auth, private photo storage, and authenticated server functions so stock and photo permissions are enforced on shared data rather than trusted browser state.
 - Weekly inventory summaries are built by a shared server helper, run weekly by a managed schedule on /api/public/jobs/weekly-inventory-summary (skips if one exists within 6 days) and on demand by admins, and stored in inventory_weekly_summaries.
+- Work tasks (schedule/deadlines) are read and written from the browser client under RLS: all employees view/add/edit, only creator or admin deletes; deadline rules live in src/lib/task-deadline.ts using KST dates.

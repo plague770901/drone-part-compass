@@ -13,6 +13,8 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
+import { Route as AuthenticatedSecretaryRouteImport } from './routes/_authenticated/secretary'
 import { Route as ApiPublicJobsWeeklyInventorySummaryRouteImport } from './routes/api/public/jobs/weekly-inventory-summary'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -34,6 +36,16 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedScheduleRoute = AuthenticatedScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSecretaryRoute = AuthenticatedSecretaryRouteImport.update({
+  id: '/secretary',
+  path: '/secretary',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiPublicJobsWeeklyInventorySummaryRoute =
   ApiPublicJobsWeeklyInventorySummaryRouteImport.update({
     id: '/api/public/jobs/weekly-inventory-summary',
@@ -45,11 +57,15 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/schedule': typeof AuthenticatedScheduleRoute
+  '/secretary': typeof AuthenticatedSecretaryRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/schedule': typeof AuthenticatedScheduleRoute
+  '/secretary': typeof AuthenticatedSecretaryRoute
   '/': typeof AuthenticatedIndexRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
@@ -58,6 +74,8 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
+  '/_authenticated/secretary': typeof AuthenticatedSecretaryRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
@@ -67,11 +85,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/schedule'
+    | '/secretary'
     | '/api/public/jobs/weekly-inventory-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
     | '/reset-password'
+    | '/schedule'
+    | '/secretary'
     | '/'
     | '/api/public/jobs/weekly-inventory-summary'
   id:
@@ -79,6 +101,8 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/schedule'
+    | '/_authenticated/secretary'
     | '/_authenticated/'
     | '/api/public/jobs/weekly-inventory-summary'
   fileRoutesById: FileRoutesById
@@ -120,6 +144,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/schedule': {
+      id: '/_authenticated/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof AuthenticatedScheduleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/secretary': {
+      id: '/_authenticated/secretary'
+      path: '/secretary'
+      fullPath: '/secretary'
+      preLoaderRoute: typeof AuthenticatedSecretaryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/jobs/weekly-inventory-summary': {
       id: '/api/public/jobs/weekly-inventory-summary'
       path: '/api/public/jobs/weekly-inventory-summary'
@@ -131,10 +169,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedScheduleRoute: typeof AuthenticatedScheduleRoute
+  AuthenticatedSecretaryRoute: typeof AuthenticatedSecretaryRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedScheduleRoute: AuthenticatedScheduleRoute,
+  AuthenticatedSecretaryRoute: AuthenticatedSecretaryRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 
