@@ -22,6 +22,13 @@
       "when": 1795588652225,
       "tag": "0002_restrict_internal_function_execution",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795589161108,
+      "tag": "0003_restrict_profile_reads_to_self_and_admins",
+      "breakpoints": true
     }
   ]
 }
