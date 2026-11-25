@@ -15,3 +15,9 @@ describe("마감 알림", () => {
   });
   it("한국 시간 기준 날짜", () => expect(todayKST(new Date("2026-11-25T16:00:00Z"))).toBe("2026-11-26"));
 });
+
+import { nextWeeklyRun } from "@/lib/task-deadline";
+describe("주간 자동 요약 다음 실행", () => {
+  it("수요일이면 다음 월요일 오전 9시(KST)", () => expect(nextWeeklyRun(new Date("2026-11-25T07:00:00Z")).toISOString()).toBe("2026-11-30T00:00:00.000Z"));
+  it("월요일 오전 9시 직후면 그다음 주 월요일", () => expect(nextWeeklyRun(new Date("2026-11-30T00:00:01Z")).toISOString()).toBe("2026-12-07T00:00:00.000Z"));
+});

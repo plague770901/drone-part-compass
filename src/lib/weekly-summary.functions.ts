@@ -29,3 +29,13 @@ export const generateWeeklySummary = createServerFn({ method: "POST" })
     if (saveError) throw new Error("요약을 저장하지 못했습니다.");
     return { ...record, created_at: new Date().toISOString(), is_automatic: false };
   });
+
+export const getSummaryRuns = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context);
+    const { data, error } = await context.supabase.from("weekly_summary_runs")
+      .select("ran_at, result, change_count, message").order("ran_at", { ascending: false }).limit(5);
+    if (error) throw new Error("실행 기록을 불러오지 못했습니다.");
+    return data ?? [];
+  });

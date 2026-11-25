@@ -57,6 +57,13 @@
       "when": 1795590031539,
       "tag": "0007_create_work_tasks",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795590185891,
+      "tag": "0008_weekly_summary_runs",
+      "breakpoints": true
     }
   ]
 }

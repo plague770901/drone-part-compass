@@ -161,6 +161,30 @@ export type Database = {
         }
         Relationships: []
       }
+      weekly_summary_runs: {
+        Row: {
+          change_count: number | null
+          id: string
+          message: string | null
+          ran_at: string
+          result: string
+        }
+        Insert: {
+          change_count?: number | null
+          id?: string
+          message?: string | null
+          ran_at?: string
+          result: string
+        }
+        Update: {
+          change_count?: number | null
+          id?: string
+          message?: string | null
+          ran_at?: string
+          result?: string
+        }
+        Relationships: []
+      }
       work_tasks: {
         Row: {
           assignee: string | null

@@ -18,3 +18,12 @@ export function dLabel(due: string, today: string): string {
 export function todayKST(now = new Date()): string {
   return new Date(now.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 }
+
+// Next weekly summary run: Monday 09:00 KST (= Monday 00:00 UTC), strictly after `now`.
+export function nextWeeklyRun(now = new Date()): Date {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const add = (8 - d.getUTCDay()) % 7; // days until Monday
+  d.setUTCDate(d.getUTCDate() + add);
+  if (d.getTime() <= now.getTime()) d.setUTCDate(d.getUTCDate() + 7);
+  return d;
+}
