@@ -7,7 +7,7 @@ const modules: { no: string; name: string; desc: string; status: Status }[] = [
   { no: "4.3", name: "부품 검색·구매", desc: "모델·규격 검색, 구매처 비교표와 발주 요청", status: "일부 사용" },
   { no: "4.4", name: "생산·조립·양산화", desc: "모델별 BOM, 생산 가능 대수, 부족품과 제조원가", status: "준비 중" },
   { no: "4.5", name: "나라장터 통합 검색", desc: "부품·기능 조합 검색, 일치율 비교, 입찰·계약 일정", status: "준비 중" },
-  { no: "4.6", name: "혁신시제품 신청", desc: "공고 분석, 유형 비교, 제출서류 체크리스트", status: "준비 중" },
+  { no: "4.6", name: "혁신시제품 신청", desc: "공고 분석, 유형 비교, 제출서류 체크리스트", status: "일부 사용" },
   { no: "4.7", name: "정부지원사업·R&D", desc: "신청 가능 사업, 중복지원 검토, 사업비 집행·정산", status: "준비 중" },
   { no: "4.8", name: "회계·세무관리", desc: "세금계산서·증빙 대조, 자금일보, 신고 일정", status: "준비 중" },
   { no: "4.9", name: "급여·4대보험·인사", desc: "급여대장, 보험료, 근태·연차 관리", status: "준비 중" },
@@ -60,6 +60,7 @@ function SecretaryPage() {
               <h2 className="mt-2 font-semibold text-foreground">{m.name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{m.desc}</p>
               {m.no === "4.2" && <Link to="/" className="mt-3 inline-block text-sm font-medium text-primary">열기 →</Link>}
+              {m.no === "4.6" && <Link to="/innovation" className="mt-3 inline-block text-sm font-medium text-primary">제출서류 체크리스트 열기 →</Link>}
               {m.no === "4.13" && <Link to="/schedule" className="mt-3 inline-block text-sm font-medium text-primary">일정·마감 관리 열기 →</Link>}
             </li>
           ))}
