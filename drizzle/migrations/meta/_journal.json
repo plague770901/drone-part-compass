@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795588467355,
+      "tag": "0000_shared_inventory_auth_and_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795588497412,
+      "tag": "0001_allow_shared_photo_replacement",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795588652225,
+      "tag": "0002_restrict_internal_function_execution",
+      "breakpoints": true
+    }
+  ]
+}
