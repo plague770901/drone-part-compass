@@ -19,6 +19,7 @@ import { Route as AuthenticatedInnovationRouteImport } from './routes/_authentic
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
 import { Route as AuthenticatedSecretaryRouteImport } from './routes/_authenticated/secretary'
+import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ApiPublicJobsWeeklyInventorySummaryRouteImport } from './routes/api/public/jobs/weekly-inventory-summary'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -70,6 +71,11 @@ const AuthenticatedSecretaryRoute = AuthenticatedSecretaryRouteImport.update({
   path: '/secretary',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ProductIdRoute = ProductIdRouteImport.update({
+  id: '/product/$id',
+  path: '/product/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsWeeklyInventorySummaryRoute =
   ApiPublicJobsWeeklyInventorySummaryRouteImport.update({
     id: '/api/public/jobs/weekly-inventory-summary',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/orders': typeof AuthenticatedOrdersRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/secretary': typeof AuthenticatedSecretaryRoute
+  '/product/$id': typeof ProductIdRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
 export interface FileRoutesByTo {
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/orders': typeof AuthenticatedOrdersRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/secretary': typeof AuthenticatedSecretaryRoute
+  '/product/$id': typeof ProductIdRoute
   '/': typeof AuthenticatedIndexRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
   '/_authenticated/secretary': typeof AuthenticatedSecretaryRoute
+  '/product/$id': typeof ProductIdRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/schedule'
     | '/secretary'
+    | '/product/$id'
     | '/api/public/jobs/weekly-inventory-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/schedule'
     | '/secretary'
+    | '/product/$id'
     | '/'
     | '/api/public/jobs/weekly-inventory-summary'
   id:
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/_authenticated/orders'
     | '/_authenticated/schedule'
     | '/_authenticated/secretary'
+    | '/product/$id'
     | '/_authenticated/'
     | '/api/public/jobs/weekly-inventory-summary'
   fileRoutesById: FileRoutesById
@@ -161,6 +173,7 @@ export interface RootRouteChildren {
   CompanyRoute: typeof CompanyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShopRoute: typeof ShopRoute
+  ProductIdRoute: typeof ProductIdRoute
   ApiPublicJobsWeeklyInventorySummaryRoute: typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
 
@@ -236,6 +249,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSecretaryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/product/$id': {
+      id: '/product/$id'
+      path: '/product/$id'
+      fullPath: '/product/$id'
+      preLoaderRoute: typeof ProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/weekly-inventory-summary': {
       id: '/api/public/jobs/weekly-inventory-summary'
       path: '/api/public/jobs/weekly-inventory-summary'
@@ -271,6 +291,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyRoute: CompanyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ShopRoute: ShopRoute,
+  ProductIdRoute: ProductIdRoute,
   ApiPublicJobsWeeklyInventorySummaryRoute:
     ApiPublicJobsWeeklyInventorySummaryRoute,
 }

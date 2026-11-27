@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -164,14 +164,14 @@ function ShopPage() {
 function ProductCard({ p, onAdd }: { p: Product; onAdd: () => void }) {
   return (
     <article className={`group flex flex-col overflow-hidden rounded-lg border border-border bg-card`}>
-      <div className="relative aspect-square bg-muted">
+      <Link to="/product/$id" params={{ id: p.id }} className="relative block aspect-square bg-muted">
         {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" className="h-full w-full object-cover" /> : (
           <div className="grid h-full w-full place-items-center p-4 text-center"><span className="text-xl font-black text-muted-foreground/40">{p.cat}</span></div>
         )}
         {p.best && <span className="absolute left-2 top-2 rounded bg-mall px-2 py-0.5 text-xs font-bold text-mall-foreground">BEST</span>}
-      </div>
+      </Link>
       <div className="flex flex-1 flex-col p-3">
-        <h3 className="line-clamp-2 text-sm font-medium">{p.name}</h3>
+        <Link to="/product/$id" params={{ id: p.id }} className="hover:text-mall"><h3 className="line-clamp-2 text-sm font-medium">{p.name}</h3></Link>
         <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{p.desc}</p>
         <div className="mt-auto flex items-center justify-between pt-2">
           <span className="font-bold">{won(p.price)}</span>

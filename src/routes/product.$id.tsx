@@ -1,0 +1,134 @@
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
+import { SiteShell } from "@/components/site/SiteShell";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { Separator } from "@/components/ui/separator";
+import { allProducts, won } from "@/lib/shop-products";
+import { getProductDetail } from "@/lib/product-detail";
+
+const SITE = "https://drone-part-compass.lovable.app";
+
+export const Route = createFileRoute("/product/$id")({
+  loader: ({ params }) => {
+    const product = allProducts.find((p) => p.id === params.id);
+    if (!product) throw notFound();
+    return { product, detail: getProductDetail(product.id) };
+  },
+  head: ({ params, loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "상품을 찾을 수 없습니다 | 이디씨드론몰" }, { name: "robots", content: "noindex" }] };
+    const { product, detail } = loaderData;
+    const title = `${product.name} | 이디씨드론몰`;
+    const desc = detail.temporary ? `${product.name} - ${won(product.price)}. 이디씨드론몰 드론 부품.` : detail.desc;
+    return {
+      meta: [
+        { title }, { name: "description", content: desc },
+        { property: "og:title", content: title }, { property: "og:description", content: desc },
+        { property: "og:type", content: "product" }, { property: "og:url", content: `${SITE}/product/${params.id}` },
+      ],
+      links: [{ rel: "canonical", href: `${SITE}/product/${params.id}` }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "Product", name: product.name, description: desc,
+        brand: { "@type": "Brand", name: "이디씨(EDC)" }, sku: product.id, category: `드론 부품 > ${product.cat}`,
+        offers: { "@type": "Offer", price: product.price, priceCurrency: "KRW" },
+      }) }],
+    };
+  },
+  notFoundComponent: () => (
+    <SiteShell><p className="py-24 text-center">상품을 찾을 수 없습니다. <Link to="/shop" className="text-mall">쇼핑몰로</Link></p></SiteShell>
+  ),
+  errorComponent: () => <SiteShell><p className="py-24 text-center">상품을 불러오지 못했습니다.</p></SiteShell>,
+  component: ProductPage,
+});
+
+function ProductPage() {
+  const { product: p, detail: d } = Route.useLoaderData();
+  const navigate = useNavigate();
+  const addToCart = (go: boolean) => {
+    let cart: Record<string, number> = {};
+    try { cart = JSON.parse(localStorage.getItem("edc-cart") ?? "{}"); } catch { /* empty */ }
+    cart[p.id] = (cart[p.id] ?? 0) + 1;
+    localStorage.setItem("edc-cart", JSON.stringify(cart));
+    if (go) navigate({ to: "/shop" }); else toast.success("장바구니에 담았습니다.");
+  };
+
+  return (
+    <SiteShell>
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-2">
+        <div className="aspect-square overflow-hidden rounded-lg border border-border bg-muted">
+          {p.photo ? <img src={p.photo} alt={p.name} fetchPriority="high" className="h-full w-full object-cover" /> :
+            <div className="grid h-full place-items-center text-3xl font-black text-muted-foreground/40">{p.cat}</div>}
+        </div>
+        <div>
+          <Link to="/shop" className="text-xs text-muted-foreground hover:text-mall">쇼핑몰 › {p.cat}</Link>
+          <h1 className="mt-2 text-2xl font-bold leading-snug">{p.name}</h1>
+          <p className="mt-4 text-3xl font-black">{won(p.price)}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+          <Separator className="my-5" />
+          <dl className="grid grid-cols-[80px_1fr] gap-y-2 text-sm">
+            <dt className="text-muted-foreground">판매자</dt><dd>주식회사 이디씨</dd>
+            <dt className="text-muted-foreground">상품번호</dt><dd>{p.id}</dd>
+          </dl>
+          <div className="mt-6 grid grid-cols-2 gap-2">
+            <button onClick={() => addToCart(false)} className="rounded-md border-2 border-mall py-3 font-bold text-mall">장바구니</button>
+            <button onClick={() => addToCart(true)} className="rounded-md bg-mall py-3 font-bold text-mall-foreground">구매하기</button>
+          </div>
+        </div>
+      </div>
+
+      <article className="mx-auto max-w-3xl px-5 py-12">
+        {d.temporary && <p className="mb-8 rounded-md border border-dashed border-mall p-3 text-center text-sm text-mall">아래 상세 설명은 준비 중인 임시 내용입니다. (1045 프로펠러 예시)</p>}
+        <header className="text-center">
+          <Badge variant="secondary" className="tracking-widest">EDC DRONE PARTS</Badge>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">{d.headline}
+            <span className="mt-2 block text-2xl font-bold text-muted-foreground">{d.subtitle}</span></h2>
+          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted-foreground">{d.desc}</p>
+        </header>
+        <Card className="mt-12 border-mall/20 bg-muted/50">
+          <CardHeader><CardTitle className="text-lg">한 줄 요약</CardTitle></CardHeader>
+          <CardContent><p className="leading-relaxed">{d.summary}</p></CardContent>
+        </Card>
+        <section className="mt-16 text-center">
+          <h2 className="text-3xl font-extrabold leading-snug tracking-tight">필요한 제품을,<br />한눈에 확인하세요.</h2>
+          <p className="mt-6 font-mono text-5xl font-black tracking-tight text-mall">{d.bigValue}</p>
+          <p className="mt-2 text-muted-foreground">{d.bigCaption}</p>
+        </section>
+        <section className="mt-16">
+          <h2 className="text-3xl font-extrabold leading-snug tracking-tight">정밀한 성형으로<br />더 안정적인 비행</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            {d.features.map(([t, x]) => (
+              <li key={t}><Card className="h-full"><CardHeader><CardTitle className="text-base">{t}</CardTitle></CardHeader>
+                <CardContent><p className="text-sm text-muted-foreground">{x}</p></CardContent></Card></li>
+            ))}
+          </ul>
+        </section>
+        <section className="mt-16 text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight">나만의 컬러를 선택하세요.</h2>
+          <div className="mt-4 flex justify-center gap-2">{d.colors.map((c) => <Badge key={c} variant="outline">{c}</Badge>)}</div>
+        </section>
+        <section className="mt-16">
+          <h2 className="text-2xl font-extrabold tracking-tight">제품 사양</h2>
+          <Card className="mt-4"><Table><TableBody>
+            {d.specs.map(([k, v]) => (<TableRow key={k}><TableCell className="w-1/3 bg-muted font-semibold">{k}</TableCell><TableCell>{v}</TableCell></TableRow>))}
+          </TableBody></Table></Card>
+        </section>
+        <section className="mt-16">
+          <h2 className="text-2xl font-extrabold tracking-tight">자주 묻는 질문</h2>
+          <Accordion type="multiple" defaultValue={d.faq.map(([q]) => q)} className="mt-4">
+            {d.faq.map(([q, a]) => (
+              <AccordionItem key={q} value={q}><AccordionTrigger className="text-left font-bold">Q. {q}</AccordionTrigger>
+                <AccordionContent className="leading-relaxed text-muted-foreground">A. {a}</AccordionContent></AccordionItem>
+            ))}
+          </Accordion>
+        </section>
+        <Separator className="mt-16" />
+        <Card className="mt-8 bg-muted">
+          <CardHeader><CardTitle className="text-base">사용 시 주의사항</CardTitle></CardHeader>
+          <CardContent><ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">{d.cautions.map((c) => <li key={c}>{c}</li>)}</ul></CardContent>
+        </Card>
+      </article>
+    </SiteShell>
+  );
+}
