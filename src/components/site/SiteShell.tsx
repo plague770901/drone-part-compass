@@ -66,7 +66,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <div className="fixed right-3 top-24 z-40 flex flex-col gap-2">
+      <div className="fixed bottom-4 right-3 z-40 sm:bottom-auto sm:top-24 flex flex-col gap-2">
         <a href={KAKAO_CHAT_URL} target="_blank" rel="noreferrer" className="grid w-16 place-items-center gap-0.5 rounded-xl bg-kakao py-2 text-[11px] font-bold text-kakao-foreground shadow-md">
           <MessageCircle className="h-5 w-5" />카톡 상담
         </a>

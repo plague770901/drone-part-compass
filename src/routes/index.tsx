@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import heroDrone from "@/assets/mall/drone_sky_hero.png.asset.json";
 import { Checkout } from "@/components/site/Checkout";
 import { addToCart, cartItems, useCart, writeCart } from "@/lib/cart";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -32,15 +33,25 @@ function ShopPage() {
 
   return (
     <SiteShell>
-      <section className="bg-mall-dark text-mall-foreground">
-        <div className="mx-auto max-w-6xl px-4 py-12">
-          <p className="text-xs font-semibold tracking-widest text-mall">EDC DRONE MALL</p>
-          <h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl">드론 부품, 필요한 것만<br />빠르게 찾으세요</h1>
-          <p className="mt-3 max-w-lg text-sm opacity-80">프레임·추진·전원·제어·영상까지 {allProducts.length}종의 드론 부품을 판매합니다.</p>
-          <a href={STORE_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block rounded-md bg-mall px-4 py-2 text-sm font-semibold">스마트스토어에서도 구매하기 ↗</a>
+      <section className="relative isolate overflow-hidden bg-mall-dark text-mall-foreground">
+        <img src={heroDrone.url} alt="푸른 하늘을 비행하는 드론" fetchPriority="high" width={1920} height={1272} className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-mall-dark via-mall-dark/75 to-mall-dark/10" />
+        <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-center px-4 py-16 sm:min-h-[640px]">
+          <p className="text-xs font-semibold tracking-[0.3em] text-mall">EDC DRONE MALL</p>
+          <h1 className="mt-4 max-w-2xl text-4xl font-black leading-[1.1] sm:text-6xl">하늘을 나는 꿈,<br />부품 하나부터<br /><span className="text-mall">이디씨</span>가 함께합니다</h1>
+          <p className="mt-6 max-w-xl text-base opacity-90 sm:text-lg">프레임부터 모터, 프로펠러, FC, 배터리까지. 원하시는 드론의 모든 것을 이디씨드론몰에서 한 번에 찾으세요.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#products" className="rounded-md bg-mall px-6 py-3 text-sm font-bold">부품 둘러보기</a>
+            <a href={STORE_URL} target="_blank" rel="noreferrer" className="rounded-md border border-mall-foreground/50 px-6 py-3 text-sm font-semibold backdrop-blur-sm">스마트스토어 ↗</a>
+          </div>
+          <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-mall-foreground/25 pt-6">
+            <div><dt className="text-xs opacity-70">판매 부품</dt><dd className="mt-1 text-2xl font-black">{allProducts.length}종</dd></div>
+            <div><dt className="text-xs opacity-70">국내 발송</dt><dd className="mt-1 text-2xl font-black">빠른 배송</dd></div>
+            <div><dt className="text-xs opacity-70">조립·수리</dt><dd className="mt-1 text-2xl font-black">상담 가능</dd></div>
+          </dl>
         </div>
       </section>
-      <div className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
+      <div id="products" className="sticky top-0 z-20 scroll-mt-0 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3">
           {["전체", ...categories].map((g) => (
             <button key={g} onClick={() => setGroup(g)} className={`shrink-0 rounded-full px-4 py-1.5 text-sm ${group === g ? "bg-mall text-mall-foreground" : "border border-border hover:border-mall"}`}>{g}</button>
