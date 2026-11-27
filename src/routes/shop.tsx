@@ -93,7 +93,7 @@ function ShopPage() {
                   {group === "전체" && !q && <button onClick={() => setGroup(cat)} className="text-xs text-muted-foreground hover:text-mall">전체보기 ({rows.length}) →</button>}
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-                  <ProductCard p={hero!} onAdd={() => add(hero!.id, 1)} big />
+                  <ProductCard p={hero!} onAdd={() => add(hero!.id, 1)} />
                   {rest.map((p) => <ProductCard key={p.id} p={p} onAdd={() => add(p.id, 1)} />)}
                 </div>
               </section>
@@ -161,14 +161,14 @@ function ShopPage() {
   );
 }
 
-function ProductCard({ p, onAdd, big }: { p: Product; onAdd: () => void; big?: boolean }) {
+function ProductCard({ p, onAdd }: { p: Product; onAdd: () => void }) {
   return (
     <article className={`group flex flex-col overflow-hidden rounded-lg border border-border bg-card`}>
       <div className="relative aspect-square bg-muted">
         {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" className="h-full w-full object-cover" /> : (
           <div className="grid h-full w-full place-items-center p-4 text-center"><span className="text-xl font-black text-muted-foreground/40">{p.cat}</span></div>
         )}
-        {big && <span className="absolute left-2 top-2 rounded bg-mall px-2 py-0.5 text-xs font-bold text-mall-foreground">BEST</span>}
+        {p.best && <span className="absolute left-2 top-2 rounded bg-mall px-2 py-0.5 text-xs font-bold text-mall-foreground">BEST</span>}
       </div>
       <div className="flex flex-1 flex-col p-3">
         <h3 className="line-clamp-2 text-sm font-medium">{p.name}</h3>
