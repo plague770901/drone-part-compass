@@ -140,6 +140,45 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_orders: {
+        Row: {
+          address: string | null
+          created_at: string
+          customer_name: string
+          email: string | null
+          id: string
+          items: Json
+          memo: string | null
+          phone: string
+          status: string
+          total: number
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          customer_name: string
+          email?: string | null
+          id?: string
+          items: Json
+          memo?: string | null
+          phone: string
+          status?: string
+          total: number
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          customer_name?: string
+          email?: string | null
+          id?: string
+          items?: Json
+          memo?: string | null
+          phone?: string
+          status?: string
+          total?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
