@@ -19,6 +19,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedInnovationRouteImport } from './routes/_authenticated/innovation'
+import { Route as AuthenticatedMallAdminRouteImport } from './routes/_authenticated/mall-admin'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
 import { Route as AuthenticatedSecretaryRouteImport } from './routes/_authenticated/secretary'
@@ -74,6 +75,11 @@ const AuthenticatedInnovationRoute = AuthenticatedInnovationRouteImport.update({
   path: '/innovation',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMallAdminRoute = AuthenticatedMallAdminRouteImport.update({
+  id: '/mall-admin',
+  path: '/mall-admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/innovation': typeof AuthenticatedInnovationRoute
+  '/mall-admin': typeof AuthenticatedMallAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/secretary': typeof AuthenticatedSecretaryRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/innovation': typeof AuthenticatedInnovationRoute
+  '/mall-admin': typeof AuthenticatedMallAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/secretary': typeof AuthenticatedSecretaryRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/innovation': typeof AuthenticatedInnovationRoute
+  '/_authenticated/mall-admin': typeof AuthenticatedMallAdminRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
   '/_authenticated/secretary': typeof AuthenticatedSecretaryRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/admin'
     | '/innovation'
+    | '/mall-admin'
     | '/orders'
     | '/schedule'
     | '/secretary'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/admin'
     | '/innovation'
+    | '/mall-admin'
     | '/orders'
     | '/schedule'
     | '/secretary'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/_authenticated/admin'
     | '/_authenticated/innovation'
+    | '/_authenticated/mall-admin'
     | '/_authenticated/orders'
     | '/_authenticated/schedule'
     | '/_authenticated/secretary'
@@ -288,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInnovationRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/mall-admin': {
+      id: '/_authenticated/mall-admin'
+      path: '/mall-admin'
+      fullPath: '/mall-admin'
+      preLoaderRoute: typeof AuthenticatedMallAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/orders': {
       id: '/_authenticated/orders'
       path: '/orders'
@@ -329,6 +348,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedInnovationRoute: typeof AuthenticatedInnovationRoute
+  AuthenticatedMallAdminRoute: typeof AuthenticatedMallAdminRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedScheduleRoute: typeof AuthenticatedScheduleRoute
   AuthenticatedSecretaryRoute: typeof AuthenticatedSecretaryRoute
@@ -337,6 +357,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedInnovationRoute: AuthenticatedInnovationRoute,
+  AuthenticatedMallAdminRoute: AuthenticatedMallAdminRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedScheduleRoute: AuthenticatedScheduleRoute,
   AuthenticatedSecretaryRoute: AuthenticatedSecretaryRoute,

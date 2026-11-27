@@ -60,3 +60,21 @@ export const categories = Array.from(new Set(allProducts.map((p) => p.cat)));
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 export const cartTotal = (cart: Record<string, number>) =>
   Object.entries(cart).reduce((s, [id, q]) => s + (allProducts.find((p) => p.id === id)?.price ?? 0) * q, 0);
+
+// 관리자 상품 설정(판매가·숨김·품절)을 정적 상품 데이터 위에 덮어씁니다.
+export type ProductSetting = { product_id: string; price: number | null; hidden: boolean; sold_out: boolean };
+const basePrice = new Map(allProducts.map((p) => [p.id, p.price]));
+export const productFlags = new Map<string, { hidden: boolean; soldOut: boolean }>();
+export const getBasePrice = (id: string) => basePrice.get(id) ?? 0;
+export function applySettings(rows: ProductSetting[]) {
+  productFlags.clear();
+  for (const p of allProducts) p.price = basePrice.get(p.id) ?? p.price;
+  for (const r of rows) {
+    const p = allProducts.find((x) => x.id === r.product_id);
+    if (!p) continue;
+    if (r.price != null) p.price = r.price;
+    productFlags.set(r.product_id, { hidden: r.hidden, soldOut: r.sold_out });
+  }
+}
+export const isHidden = (id: string) => productFlags.get(id)?.hidden ?? false;
+export const isSoldOut = (id: string) => productFlags.get(id)?.soldOut ?? false;

@@ -275,6 +275,7 @@ function InventoryPage() {
               <span className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs text-secondary-foreground">
                 <Cloud className="h-4 w-4" /> {syncState === "saving" ? "저장 중…" : syncState === "error" ? "저장 오류" : "공동 저장됨"}
               </span>
+              {data.profile.role === "admin" && <Link to="/mall-admin" className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground">쇼핑몰 관리</Link>}
               {data.profile.role === "admin" && <Link to="/secretary" className="rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">경영비서 메뉴(관리자)</Link>}
               <button onClick={() => setAccountOpen(true)} className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">
                 <Users className="h-4 w-4" />{data.profile.displayName} · {data.profile.role === "admin" ? "관리자" : "일반"}

@@ -4,7 +4,8 @@ import heroDrone from "@/assets/mall/drone_sky_hero.png.asset.json";
 import { Checkout } from "@/components/site/Checkout";
 import { addToCart, cartItems, useCart, writeCart } from "@/lib/cart";
 import { SiteShell } from "@/components/site/SiteShell";
-import { allProducts, cartTotal, categories, won, type Product } from "@/lib/shop-products";
+import { allProducts, cartTotal, categories, isHidden, isSoldOut, won, type Product } from "@/lib/shop-products";
+import { useShopSettings } from "@/hooks/use-shop-settings";
 import { STORE_URL } from "@/components/site/SiteShell";
 
 export const Route = createFileRoute("/")({
@@ -26,8 +27,9 @@ function ShopPage() {
   const [q, setQ] = useState("");
   const [group, setGroup] = useState<string>("전체");
   const [payOpen, setPayOpen] = useState(false);
+  const ver = useShopSettings();
   const add = (id: string, d: number) => addToCart(id, d);
-  const list = useMemo(() => allProducts.filter((p) => (group === "전체" || p.cat === group) && `${p.name} ${p.desc} ${p.cat}`.toLowerCase().includes(q.toLowerCase())), [q, group]);
+  const list = useMemo(() => allProducts.filter((p) => !isHidden(p.id) && (group === "전체" || p.cat === group) && `${p.name} ${p.desc} ${p.cat}`.toLowerCase().includes(q.toLowerCase())), [q, group, ver]);
   const total = cartTotal(cart);
   const items = cartItems(cart);
 
@@ -122,7 +124,7 @@ function ProductCard({ p, onAdd }: { p: Product; onAdd: () => void }) {
         <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{p.desc}</p>
         <div className="mt-auto flex items-center justify-between pt-2">
           <span className="font-bold">{won(p.price)}</span>
-          <button onClick={onAdd} className="rounded bg-mall-dark px-2.5 py-1 text-xs text-mall-foreground hover:bg-mall">담기</button>
+          {isSoldOut(p.id) ? <span className="rounded bg-muted px-2.5 py-1 text-xs text-muted-foreground">품절</span> : <button onClick={onAdd} className="rounded bg-mall-dark px-2.5 py-1 text-xs text-mall-foreground hover:bg-mall">담기</button>}
         </div>
       </div>
     </article>

@@ -35,3 +35,4 @@ use the editor.
 - Work tasks (schedule/deadlines) are read and written from the browser client under RLS: all employees view/add/edit, only creator or admin deletes; deadline rules live in src/lib/task-deadline.ts using KST dates.
 - Public mall (이디씨드론몰) lives at / (shop), /product/$id and /company; the shared parts inventory is the signed-in admin area at /admin, so customers land on the store.
 - Mall customers sign up at /login with account_type=customer metadata; handle_new_user gives them no user_roles row, and /_authenticated requires a user_roles row, so customers never reach staff/admin pages.
+- Shop product price/hidden/sold-out overrides live in shop_product_settings (public read, admin write) and are applied over static product data via applySettings; admins edit them at /mall-admin.

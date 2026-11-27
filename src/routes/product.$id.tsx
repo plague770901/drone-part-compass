@@ -9,7 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Separator } from "@/components/ui/separator";
-import { allProducts, won } from "@/lib/shop-products";
+import { allProducts, isSoldOut, won } from "@/lib/shop-products";
+import { useShopSettings } from "@/hooks/use-shop-settings";
 import { getProductDetail } from "@/lib/product-detail";
 
 const SITE = "https://drone-part-compass.lovable.app";
@@ -49,6 +50,8 @@ export const Route = createFileRoute("/product/$id")({
 function ProductPage() {
   const { product: p, detail: d } = Route.useLoaderData();
   const [buy, setBuy] = useState(false);
+  useShopSettings();
+  const soldOut = isSoldOut(p.id);
 
   return (
     <SiteShell>
@@ -60,17 +63,17 @@ function ProductPage() {
         <div>
           <Link to="/" className="text-xs text-muted-foreground hover:text-mall">쇼핑몰 › {p.cat}</Link>
           <h1 className="mt-2 text-2xl font-bold leading-snug">{p.name}</h1>
-          <p className="mt-4 text-3xl font-black">{won(p.price)}</p>
+          <p className="mt-4 text-3xl font-black">{won(allProducts.find((x) => x.id === p.id)?.price ?? p.price)}</p>
           <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
           <Separator className="my-5" />
           <dl className="grid grid-cols-[80px_1fr] gap-y-2 text-sm">
             <dt className="text-muted-foreground">판매자</dt><dd>주식회사 이디씨</dd>
             <dt className="text-muted-foreground">상품번호</dt><dd>{p.id}</dd>
           </dl>
-          <div className="mt-6 grid grid-cols-2 gap-2">
+          {soldOut ? <p className="mt-6 rounded-md bg-muted py-3 text-center font-bold text-muted-foreground">품절된 상품입니다</p> : <div className="mt-6 grid grid-cols-2 gap-2">
             <button onClick={() => { addToCart(p.id); toast.success("장바구니에 담았습니다."); }} className="rounded-md border-2 border-mall py-3 font-bold text-mall">장바구니</button>
             <button onClick={() => setBuy(true)} className="rounded-md bg-mall py-3 font-bold text-mall-foreground">구매하기</button>
-          </div>
+          </div>}
         </div>
       </div>
 

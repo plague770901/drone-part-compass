@@ -179,6 +179,30 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_product_settings: {
+        Row: {
+          hidden: boolean
+          price: number | null
+          product_id: string
+          sold_out: boolean
+          updated_at: string
+        }
+        Insert: {
+          hidden?: boolean
+          price?: number | null
+          product_id: string
+          sold_out?: boolean
+          updated_at?: string
+        }
+        Update: {
+          hidden?: boolean
+          price?: number | null
+          product_id?: string
+          sold_out?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
