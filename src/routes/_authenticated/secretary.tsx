@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 
 type Status = "사용 중" | "일부 사용" | "준비 중";
 const modules: { no: string; name: string; desc: string; status: Status }[] = [
@@ -19,6 +20,10 @@ const modules: { no: string; name: string; desc: string; status: Status }[] = [
 ];
 
 export const Route = createFileRoute("/_authenticated/secretary")({
+  beforeLoad: async ({ context }) => {
+    const { data } = await supabase.rpc("has_role", { _user_id: (context as { user: { id: string } }).user.id, _role: "admin" });
+    if (!data) throw redirect({ to: "/" });
+  },
   head: () => ({
     meta: [
       { title: "EDC AI 경영비서 업무 메뉴 | 주식회사 이디씨" },
