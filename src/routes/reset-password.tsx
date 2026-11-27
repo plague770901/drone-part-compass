@@ -41,7 +41,7 @@ function ResetPasswordPage() {
     setBusy(false);
     if (error) { setMessage("비밀번호를 변경하지 못했습니다. 재설정 메일을 다시 요청해 주세요."); return; }
     setMessage("비밀번호를 변경했습니다. 이제 새 비밀번호로 이용할 수 있습니다.");
-    await navigate({ to: "/" });
+    await navigate({ to: "/admin" });
   };
 
   return (

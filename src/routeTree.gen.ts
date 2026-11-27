@@ -9,12 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedInnovationRouteImport } from './routes/_authenticated/innovation'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
@@ -22,6 +23,11 @@ import { Route as AuthenticatedSecretaryRouteImport } from './routes/_authentica
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ApiPublicJobsWeeklyInventorySummaryRouteImport } from './routes/api/public/jobs/weekly-inventory-summary'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -46,9 +52,9 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedInnovationRoute = AuthenticatedInnovationRouteImport.update({
@@ -84,11 +90,12 @@ const ApiPublicJobsWeeklyInventorySummaryRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedIndexRoute
+  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/company': typeof CompanyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/innovation': typeof AuthenticatedInnovationRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/schedule': typeof AuthenticatedScheduleRoute
@@ -97,31 +104,33 @@ export interface FileRoutesByFullPath {
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/company': typeof CompanyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/innovation': typeof AuthenticatedInnovationRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/secretary': typeof AuthenticatedSecretaryRoute
   '/product/$id': typeof ProductIdRoute
-  '/': typeof AuthenticatedIndexRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/company': typeof CompanyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/innovation': typeof AuthenticatedInnovationRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
   '/_authenticated/secretary': typeof AuthenticatedSecretaryRoute
   '/product/$id': typeof ProductIdRoute
-  '/_authenticated/': typeof AuthenticatedIndexRoute
   '/api/public/jobs/weekly-inventory-summary': typeof ApiPublicJobsWeeklyInventorySummaryRoute
 }
 export interface FileRouteTypes {
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/reset-password'
     | '/shop'
+    | '/admin'
     | '/innovation'
     | '/orders'
     | '/schedule'
@@ -140,34 +150,37 @@ export interface FileRouteTypes {
     | '/api/public/jobs/weekly-inventory-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/auth'
     | '/company'
     | '/reset-password'
     | '/shop'
+    | '/admin'
     | '/innovation'
     | '/orders'
     | '/schedule'
     | '/secretary'
     | '/product/$id'
-    | '/'
     | '/api/public/jobs/weekly-inventory-summary'
   id:
     | '__root__'
+    | '/'
     | '/_authenticated'
     | '/auth'
     | '/company'
     | '/reset-password'
     | '/shop'
+    | '/_authenticated/admin'
     | '/_authenticated/innovation'
     | '/_authenticated/orders'
     | '/_authenticated/schedule'
     | '/_authenticated/secretary'
     | '/product/$id'
-    | '/_authenticated/'
     | '/api/public/jobs/weekly-inventory-summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CompanyRoute: typeof CompanyRoute
@@ -179,6 +192,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -214,11 +234,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/': {
-      id: '/_authenticated/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/innovation': {
@@ -267,25 +287,26 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedInnovationRoute: typeof AuthenticatedInnovationRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedScheduleRoute: typeof AuthenticatedScheduleRoute
   AuthenticatedSecretaryRoute: typeof AuthenticatedSecretaryRoute
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedInnovationRoute: AuthenticatedInnovationRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedScheduleRoute: AuthenticatedScheduleRoute,
   AuthenticatedSecretaryRoute: AuthenticatedSecretaryRoute,
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CompanyRoute: CompanyRoute,

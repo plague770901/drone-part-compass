@@ -56,12 +56,12 @@ function AuthPage() {
           options: { data: { display_name: displayName.trim() }, emailRedirectTo: window.location.origin },
         });
         if (signUpError) throw signUpError;
-        if (data.session) await navigate({ to: "/" });
+        if (data.session) await navigate({ to: "/admin" });
         else setMessage("가입 확인 메일을 보냈습니다. 메일의 확인 링크를 누른 뒤 로그인해 주세요.");
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) throw signInError;
-        await navigate({ to: "/" });
+        await navigate({ to: "/admin" });
       }
     } catch {
       setError(mode === "login"
@@ -78,7 +78,7 @@ function AuthPage() {
       setBusy(false);
       return;
     }
-    if (!result.redirected) await navigate({ to: "/" });
+    if (!result.redirected) await navigate({ to: "/admin" });
   };
 
   return (

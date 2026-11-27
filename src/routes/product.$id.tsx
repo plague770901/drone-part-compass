@@ -37,7 +37,7 @@ export const Route = createFileRoute("/product/$id")({
     };
   },
   notFoundComponent: () => (
-    <SiteShell><p className="py-24 text-center">상품을 찾을 수 없습니다. <Link to="/shop" className="text-mall">쇼핑몰로</Link></p></SiteShell>
+    <SiteShell><p className="py-24 text-center">상품을 찾을 수 없습니다. <Link to="/" className="text-mall">쇼핑몰로</Link></p></SiteShell>
   ),
   errorComponent: () => <SiteShell><p className="py-24 text-center">상품을 불러오지 못했습니다.</p></SiteShell>,
   component: ProductPage,
@@ -51,7 +51,7 @@ function ProductPage() {
     try { cart = JSON.parse(localStorage.getItem("edc-cart") ?? "{}"); } catch { /* empty */ }
     cart[p.id] = (cart[p.id] ?? 0) + 1;
     localStorage.setItem("edc-cart", JSON.stringify(cart));
-    if (go) navigate({ to: "/shop" }); else toast.success("장바구니에 담았습니다.");
+    if (go) navigate({ to: "/" }); else toast.success("장바구니에 담았습니다.");
   };
 
   return (
@@ -62,7 +62,7 @@ function ProductPage() {
             <div className="grid h-full place-items-center text-3xl font-black text-muted-foreground/40">{p.cat}</div>}
         </div>
         <div>
-          <Link to="/shop" className="text-xs text-muted-foreground hover:text-mall">쇼핑몰 › {p.cat}</Link>
+          <Link to="/" className="text-xs text-muted-foreground hover:text-mall">쇼핑몰 › {p.cat}</Link>
           <h1 className="mt-2 text-2xl font-bold leading-snug">{p.name}</h1>
           <p className="mt-4 text-3xl font-black">{won(p.price)}</p>
           <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>

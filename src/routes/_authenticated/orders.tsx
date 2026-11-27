@@ -10,7 +10,7 @@ const STATUSES = ["접수", "확인", "발송", "완료", "취소"];
 export const Route = createFileRoute("/_authenticated/orders")({
   beforeLoad: async ({ context }) => {
     const { data } = await supabase.rpc("has_role", { _user_id: (context as { user: { id: string } }).user.id, _role: "admin" });
-    if (!data) throw redirect({ to: "/" });
+    if (!data) throw redirect({ to: "/admin" });
   },
   head: () => ({
     meta: [

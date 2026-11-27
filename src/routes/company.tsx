@@ -25,7 +25,7 @@ function CompanyPage() {
           <h1 className="mt-3 text-4xl font-black sm:text-5xl">이디씨드론몰</h1>
           <p className="mt-4 text-lg opacity-90">원하시는 드론의 모든것을 판매 합니다.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/shop" className="rounded-md bg-mall px-5 py-2.5 text-sm font-semibold">쇼핑몰 바로가기</Link>
+            <Link to="/" className="rounded-md bg-mall px-5 py-2.5 text-sm font-semibold">쇼핑몰 바로가기</Link>
             <a href={STORE_URL} target="_blank" rel="noreferrer" className="rounded-md border border-mall-foreground/40 px-5 py-2.5 text-sm">네이버 스마트스토어 ↗</a>
           </div>
         </div>

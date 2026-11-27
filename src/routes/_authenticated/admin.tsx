@@ -33,7 +33,7 @@ const builtInPhotos: Record<string, string> = {
 };
 const won = (n: number) => n.toLocaleString("ko-KR") + "원";
 
-export const Route = createFileRoute("/_authenticated/")({
+export const Route = createFileRoute("/_authenticated/admin")({
   loader: ({ context }) => context.queryClient.ensureQueryData(inventoryQueryOptions),
   head: () => ({
     meta: [

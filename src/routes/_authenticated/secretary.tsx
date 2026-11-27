@@ -22,7 +22,7 @@ const modules: { no: string; name: string; desc: string; status: Status }[] = [
 export const Route = createFileRoute("/_authenticated/secretary")({
   beforeLoad: async ({ context }) => {
     const { data } = await supabase.rpc("has_role", { _user_id: (context as { user: { id: string } }).user.id, _role: "admin" });
-    if (!data) throw redirect({ to: "/" });
+    if (!data) throw redirect({ to: "/admin" });
   },
   head: () => ({
     meta: [
@@ -53,7 +53,7 @@ function SecretaryPage() {
             <h1 className="mt-1 text-3xl font-bold text-foreground">경영비서 업무 메뉴</h1>
             <p className="mt-1 text-sm text-muted-foreground">지침의 14개 업무를 단계별로 구축합니다. 중요한 결정·외부 실행은 팀장 승인 후 진행합니다.</p>
           </div>
-          <div className="flex gap-2"><Link to="/orders" className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground">쇼핑몰 주문 관리</Link><Link to="/company" className="rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">회사 웹사이트</Link><Link to="/" className="rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">드론 부품 찾기로</Link></div>
+          <div className="flex gap-2"><Link to="/orders" className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground">쇼핑몰 주문 관리</Link><Link to="/company" className="rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">회사 웹사이트</Link><Link to="/admin" className="rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">드론 부품 찾기로</Link></div>
         </div>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {modules.map((m) => (
@@ -64,7 +64,7 @@ function SecretaryPage() {
               </div>
               <h2 className="mt-2 font-semibold text-foreground">{m.name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{m.desc}</p>
-              {m.no === "4.2" && <Link to="/" className="mt-3 inline-block text-sm font-medium text-primary">열기 →</Link>}
+              {m.no === "4.2" && <Link to="/admin" className="mt-3 inline-block text-sm font-medium text-primary">열기 →</Link>}
               {m.no === "4.6" && <Link to="/innovation" className="mt-3 inline-block text-sm font-medium text-primary">제출서류 체크리스트 열기 →</Link>}
               {m.no === "4.13" && <Link to="/schedule" className="mt-3 inline-block text-sm font-medium text-primary">일정·마감 관리 열기 →</Link>}
             </li>
