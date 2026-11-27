@@ -1,4 +1,7 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
+import { Checkout } from "@/components/site/Checkout";
+import { addToCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Badge } from "@/components/ui/badge";
@@ -45,14 +48,7 @@ export const Route = createFileRoute("/product/$id")({
 
 function ProductPage() {
   const { product: p, detail: d } = Route.useLoaderData();
-  const navigate = useNavigate();
-  const addToCart = (go: boolean) => {
-    let cart: Record<string, number> = {};
-    try { cart = JSON.parse(localStorage.getItem("edc-cart") ?? "{}"); } catch { /* empty */ }
-    cart[p.id] = (cart[p.id] ?? 0) + 1;
-    localStorage.setItem("edc-cart", JSON.stringify(cart));
-    if (go) navigate({ to: "/" }); else toast.success("장바구니에 담았습니다.");
-  };
+  const [buy, setBuy] = useState(false);
 
   return (
     <SiteShell>
@@ -72,8 +68,8 @@ function ProductPage() {
             <dt className="text-muted-foreground">상품번호</dt><dd>{p.id}</dd>
           </dl>
           <div className="mt-6 grid grid-cols-2 gap-2">
-            <button onClick={() => addToCart(false)} className="rounded-md border-2 border-mall py-3 font-bold text-mall">장바구니</button>
-            <button onClick={() => addToCart(true)} className="rounded-md bg-mall py-3 font-bold text-mall-foreground">구매하기</button>
+            <button onClick={() => { addToCart(p.id); toast.success("장바구니에 담았습니다."); }} className="rounded-md border-2 border-mall py-3 font-bold text-mall">장바구니</button>
+            <button onClick={() => setBuy(true)} className="rounded-md bg-mall py-3 font-bold text-mall-foreground">구매하기</button>
           </div>
         </div>
       </div>
@@ -129,6 +125,7 @@ function ProductPage() {
           <CardContent><ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">{d.cautions.map((c) => <li key={c}>{c}</li>)}</ul></CardContent>
         </Card>
       </article>
+      <Checkout items={[{ p, qty: 1 }]} open={buy} onClose={() => setBuy(false)} onPaid={() => {}} />
     </SiteShell>
   );
 }

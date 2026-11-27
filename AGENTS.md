@@ -34,3 +34,4 @@ use the editor.
 - Weekly inventory summaries are built by a shared server helper, run weekly by a managed schedule on /api/public/jobs/weekly-inventory-summary (skips if one exists within 6 days) and on demand by admins, and stored in inventory_weekly_summaries.
 - Work tasks (schedule/deadlines) are read and written from the browser client under RLS: all employees view/add/edit, only creator or admin deletes; deadline rules live in src/lib/task-deadline.ts using KST dates.
 - Public mall (이디씨드론몰) lives at / (shop), /product/$id and /company; the shared parts inventory is the signed-in admin area at /admin, so customers land on the store.
+- Mall customers sign up at /login with account_type=customer metadata; handle_new_user gives them no user_roles row, and /_authenticated requires a user_roles row, so customers never reach staff/admin pages.
