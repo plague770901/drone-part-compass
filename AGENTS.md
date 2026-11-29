@@ -37,3 +37,4 @@ use the editor.
 - Mall customers sign up at /login with account_type=customer metadata; handle_new_user gives them no user_roles row, and /_authenticated requires a user_roles row, so customers never reach staff/admin pages.
 - Shop product price/hidden/sold-out overrides live in shop_product_settings (public read, admin write) and are applied over static product data via applySettings; admins edit them at /mall-admin.
 - Product detail content and Product/Breadcrumb structured data share src/lib/product-detail.ts; derive each item from its own catalog/source, label demo data and exclude it from indexing, and omit real Offer markup while checkout is simulated to avoid misleading crawlers.
+- Keep uploaded detail photos and source-specific FAQs in the product detail catalog keyed by the exact listing ID; duplicate model names do not establish identical contents or compatibility.
