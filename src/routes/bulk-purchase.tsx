@@ -43,7 +43,7 @@ function BulkPurchasePage() {
         <p className="text-sm font-semibold">이디씨드론몰 · 교육기관 구매 안내</p>
         <h1 className="mt-4 text-3xl font-black leading-tight sm:text-5xl">학교·학원<br />드론 부품 단체구입</h1>
         <p className="mt-5 max-w-xl text-sm leading-relaxed sm:text-base">첫 드론 조립부터 반복 실습용 교체 부품까지.<br />수업 목적과 인원에 맞춰 필요한 구성부터 함께 확인하세요.</p>
-        <Button asChild className="mt-7 bg-mall text-mall-foreground hover:bg-mall/90"><a href="#consultation">단체구입 상담 준비</a></Button>
+        <Button asChild className="mt-7 bg-mall text-mall-foreground hover:bg-mall/90"><Link to="/quotation">견적서 요청</Link></Button>
       </div>
     </section>
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">

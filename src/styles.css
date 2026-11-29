@@ -167,3 +167,18 @@
 
 .hero-copy { text-shadow: var(--hero-text-shadow); }
 .hero-copy a { text-shadow: none; }
+
+@media print {
+  body:has(.quote-document) header,
+  body:has(.quote-document) .min-h-screen > .bg-mall-dark,
+  body:has(.quote-document) footer,
+  body:has(.quote-document) nav,
+  body:has(.quote-document) .quote-editor,
+  body:has(.quote-document) .quote-actions,
+  body:has(.quote-document) .fixed,
+  body:has(.quote-document) [data-sonner-toaster] { display: none !important; }
+  body:has(.quote-document) .min-h-screen { padding: 0; }
+  .quote-document { color: var(--foreground); break-inside: avoid; }
+  .quote-document .overflow-x-auto { overflow: visible; }
+  .quote-document table { min-width: 0; }
+}

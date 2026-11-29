@@ -27,7 +27,7 @@ function ShopPage() {
   useShopSettings();
   const list = allProducts.filter((p) => !isHidden(p.id));
   const collections = [
-    { title: "가장 인기 있는 상품", label: "BEST SELECTION", note: "추천 선정 상품 · 실제 판매 순위 미집계", ids: ["EDC-S03", "EDC-S04", "EDC-S06", "EDC-S05"] },
+    { title: "가장 인기 있는 상품", label: "BEST SELECTION", note: "추천 선정 상품 · 실제 판매 순위 미집계", ids: ["EDC-S03", "EDC-S04", "EDC-S06", "EDC-S05", "EDC-S07", "EDC-S08", "EDC-S09", "EDC-S10", "EDC-S12", "EDC-S13"] },
     { title: "신제품", label: "NEW COLLECTION", note: "새롭게 소개하는 상품 · 출시일·신규 등록일 확인 전 임시 선정", ids: ["EDC-S09", "EDC-S13", "EDC-S12", "EDC-S15"] },
     { title: "이달의 프로모션 상품", label: "MONTHLY PICKS", note: "프로모션 후보 상품 · 별도 할인 및 행사 기간 미확정", ids: ["EDC-S07", "EDC-S08", "EDC-S10", "EDC-S11"] },
   ];

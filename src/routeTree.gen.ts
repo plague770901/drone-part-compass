@@ -17,6 +17,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProductsRouteImport } from './routes/products'
+import { Route as QuotationRouteImport } from './routes/quotation'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -65,6 +66,11 @@ const LoginRoute = LoginRouteImport.update({
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuotationRoute = QuotationRouteImport.update({
+  id: '/quotation',
+  path: '/quotation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/company': typeof CompanyRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
+  '/quotation': typeof QuotationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/company': typeof CompanyRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
+  '/quotation': typeof QuotationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/company': typeof CompanyRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
+  '/quotation': typeof QuotationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/login'
     | '/products'
+    | '/quotation'
     | '/reset-password'
     | '/shop'
     | '/admin'
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/login'
     | '/products'
+    | '/quotation'
     | '/reset-password'
     | '/shop'
     | '/admin'
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/login'
     | '/products'
+    | '/quotation'
     | '/reset-password'
     | '/shop'
     | '/_authenticated/admin'
@@ -248,6 +260,7 @@ export interface RootRouteChildren {
   CompanyRoute: typeof CompanyRoute
   LoginRoute: typeof LoginRoute
   ProductsRoute: typeof ProductsRoute
+  QuotationRoute: typeof QuotationRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShopRoute: typeof ShopRoute
   ProductIdRoute: typeof ProductIdRoute
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       path: '/products'
       fullPath: '/products'
       preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quotation': {
+      id: '/quotation'
+      path: '/quotation'
+      fullPath: '/quotation'
+      preLoaderRoute: typeof QuotationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -415,6 +435,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyRoute: CompanyRoute,
   LoginRoute: LoginRoute,
   ProductsRoute: ProductsRoute,
+  QuotationRoute: QuotationRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ShopRoute: ShopRoute,
   ProductIdRoute: ProductIdRoute,
