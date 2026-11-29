@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import heroDrone from "@/assets/mall/drone_sky_hero.png.asset.json";
-import { Checkout } from "@/components/site/Checkout";
-import { addToCart, cartItems, useCart, writeCart } from "@/lib/cart";
+import { addToCart } from "@/lib/cart";
 import { SiteShell } from "@/components/site/SiteShell";
-import { allProducts, cartTotal, categories, isHidden, isSoldOut, won, type Product } from "@/lib/shop-products";
+import { allProducts, categories, isHidden, isSoldOut, won, type Product } from "@/lib/shop-products";
 import { useShopSettings } from "@/hooks/use-shop-settings";
 import { STORE_URL } from "@/components/site/SiteShell";
 
@@ -25,15 +24,11 @@ export const Route = createFileRoute("/")({
 });
 
 function ShopPage() {
-  const cart = useCart();
   const [q, setQ] = useState("");
   const [group, setGroup] = useState<string>("전체");
-  const [payOpen, setPayOpen] = useState(false);
   const ver = useShopSettings();
   const add = (id: string, d: number) => addToCart(id, d);
   const list = useMemo(() => allProducts.filter((p) => !isHidden(p.id) && (group === "전체" || p.cat === group) && `${p.name} ${p.desc} ${p.cat}`.toLowerCase().includes(q.toLowerCase())), [q, group, ver]);
-  const total = cartTotal(cart);
-  const items = cartItems(cart);
 
   return (
     <SiteShell>
@@ -62,7 +57,7 @@ function ShopPage() {
           ))}
         </div>
       </div>
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[1fr_320px]">
+      <div className="mx-auto max-w-6xl px-4 py-8">
         <div>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="부품명·규격 검색" className="w-full rounded-md border-2 border-mall bg-background px-4 py-2.5 text-sm" />
           {(group === "전체" && !q ? categories : [group === "전체" ? "검색 결과" : group]).map((cat) => {
@@ -86,29 +81,7 @@ function ShopPage() {
           })}
           {list.length === 0 && <p className="mt-10 text-center text-sm text-muted-foreground">찾는 부품이 없습니다.</p>}
         </div>
-        <aside className="h-fit rounded-lg border border-border bg-card p-4 lg:sticky lg:top-16">
-          <h2 className="font-semibold">장바구니</h2>
-          {items.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">담은 상품이 없습니다.</p> : (
-            <ul className="mt-2 space-y-2 text-sm">
-              {items.map(({ p, qty }) => (
-                <li key={p.id} className="flex items-center justify-between gap-2">
-                  <span className="flex-1">{p.name}</span>
-                  <button onClick={() => add(p.id, -1)} className="rounded border border-border px-2">−</button>{qty}
-                  <button onClick={() => add(p.id, 1)} className="rounded border border-border px-2">+</button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="mt-3 border-t border-border pt-3 font-bold">합계 {won(total)}</p>
-          {items.length > 0 && (
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <Link to="/cart" className="rounded-md border-2 border-mall py-2 text-center text-sm font-bold text-mall">장바구니</Link>
-              <button onClick={() => setPayOpen(true)} className="rounded-md bg-mall py-2 text-sm font-bold text-mall-foreground">구매하기</button>
-            </div>
-          )}
-        </aside>
       </div>
-      <Checkout items={items} open={payOpen} onClose={() => setPayOpen(false)} onPaid={() => writeCart({})} />
     </SiteShell>
   );
 }
