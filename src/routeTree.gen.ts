@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BulkPurchaseRouteImport } from './routes/bulk-purchase'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -40,6 +42,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BulkPurchaseRoute = BulkPurchaseRouteImport.update({
+  id: '/bulk-purchase',
+  path: '/bulk-purchase',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CartRoute = CartRouteImport.update({
   id: '/cart',
   path: '/cart',
@@ -53,6 +60,11 @@ const CompanyRoute = CompanyRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -110,9 +122,11 @@ const ApiPublicJobsWeeklyInventorySummaryRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bulk-purchase': typeof BulkPurchaseRoute
   '/cart': typeof CartRoute
   '/company': typeof CompanyRoute
   '/login': typeof LoginRoute
+  '/products': typeof ProductsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -127,9 +141,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bulk-purchase': typeof BulkPurchaseRoute
   '/cart': typeof CartRoute
   '/company': typeof CompanyRoute
   '/login': typeof LoginRoute
+  '/products': typeof ProductsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -146,9 +162,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/bulk-purchase': typeof BulkPurchaseRoute
   '/cart': typeof CartRoute
   '/company': typeof CompanyRoute
   '/login': typeof LoginRoute
+  '/products': typeof ProductsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -165,9 +183,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/bulk-purchase'
     | '/cart'
     | '/company'
     | '/login'
+    | '/products'
     | '/reset-password'
     | '/shop'
     | '/admin'
@@ -182,9 +202,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/bulk-purchase'
     | '/cart'
     | '/company'
     | '/login'
+    | '/products'
     | '/reset-password'
     | '/shop'
     | '/admin'
@@ -200,9 +222,11 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/bulk-purchase'
     | '/cart'
     | '/company'
     | '/login'
+    | '/products'
     | '/reset-password'
     | '/shop'
     | '/_authenticated/admin'
@@ -219,9 +243,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BulkPurchaseRoute: typeof BulkPurchaseRoute
   CartRoute: typeof CartRoute
   CompanyRoute: typeof CompanyRoute
   LoginRoute: typeof LoginRoute
+  ProductsRoute: typeof ProductsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShopRoute: typeof ShopRoute
   ProductIdRoute: typeof ProductIdRoute
@@ -251,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bulk-purchase': {
+      id: '/bulk-purchase'
+      path: '/bulk-purchase'
+      fullPath: '/bulk-purchase'
+      preLoaderRoute: typeof BulkPurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cart': {
       id: '/cart'
       path: '/cart'
@@ -270,6 +303,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -370,9 +410,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  BulkPurchaseRoute: BulkPurchaseRoute,
   CartRoute: CartRoute,
   CompanyRoute: CompanyRoute,
   LoginRoute: LoginRoute,
+  ProductsRoute: ProductsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ShopRoute: ShopRoute,
   ProductIdRoute: ProductIdRoute,

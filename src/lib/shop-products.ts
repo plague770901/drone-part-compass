@@ -5,8 +5,6 @@ import p0416 from "@/assets/propeller_max0416_green.jpg.asset.json";
 import pBox from "@/assets/propeller_black_box.jpg.asset.json";
 import p3011 from "@/assets/propeller_3011_cw_ccw.jpg.asset.json";
 
-import s01 from "@/assets/mall/edc_product_01.jpg.asset.json";
-import s02 from "@/assets/mall/edc_product_02.jpg.asset.json";
 import s03 from "@/assets/mall/edc_product_03.jpg.asset.json";
 import s04 from "@/assets/mall/edc_product_04.jpg.asset.json";
 import s05 from "@/assets/mall/edc_product_05.jpg.asset.json";
@@ -38,8 +36,6 @@ export const partProducts: Product[] = (parts as Part[])
 
 // 네이버 스마트스토어 이디씨드론몰 판매 상품 (2026-11-27 캡처 기준)
 export const storeProducts: Product[] = [
-  { id: "EDC-S01", name: "국내발송 대용량 군용 헬스 캠핑 등산 전술 밀리터리 바이크 가방 블랙", desc: "배송비 3,500원", price: 19500, group: "부품", cat: "가방·용품", photo: s01.url, best: true },
-  { id: "EDC-S02", name: "국내발송 대용량 군용 헬스 캠핑 등산 전술 밀리터리 바이크 가방 검정색", desc: "배송비 3,500원", price: 25800, group: "부품", cat: "가방·용품", photo: s02.url, best: true },
   { id: "EDC-S03", name: "[국내발송] 1045 CCW/CW 프로펠러", desc: "배송비 4,000원", price: 1900, group: "부품", cat: "프로펠러", photo: s03.url, best: true },
   { id: "EDC-S04", name: "[국내발송] Hobbywing 드론 프로펠러 41135 X11 모터 프로펠러", desc: "배송비 4,000원", price: 93900, group: "부품", cat: "프로펠러", photo: s04.url, best: true },
   { id: "EDC-S05", name: "[국내발송] Hobbywing 드론 프로펠러 3090 마운트", desc: "배송비 4,000원", price: 19800, group: "부품", cat: "모터·마운트", photo: s05.url, best: true },

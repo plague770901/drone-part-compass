@@ -91,6 +91,7 @@
   --kakao-foreground: oklch(0.2 0 0);
   --mall-foreground: oklch(0.99 0 0);
   --mall-dark: oklch(0.22 0.02 260);
+  --hero-text-shadow: 0 2px 4px oklch(0.12 0 0 / 85%), 0 4px 16px oklch(0.12 0 0 / 60%);
   --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
@@ -163,3 +164,6 @@
     color: var(--color-foreground);
   }
 }
+
+.hero-copy { text-shadow: var(--hero-text-shadow); }
+.hero-copy a { text-shadow: none; }

@@ -7,6 +7,7 @@
 ## 회사 및 판매 채널
 
 - [회사소개](https://drone-part-compass.lovable.app/company): 판매자 정보
+- [학교·학원 단체구입](https://drone-part-compass.lovable.app/bulk-purchase): 교육기관 부품 구매 안내와 상담 내용 준비. 작성만으로 문의가 접수되지 않습니다.
 - [상품 목록](https://drone-part-compass.lovable.app/): 상품 분류별 탐색
 - [스마트스토어](https://smartstore.naver.com/edc3307/best?cp=1): 실제 구매 조건 확인
 
@@ -17,8 +18,6 @@
 
 ## 전체 판매 상품 페이지
 
-- [EDC-S01](https://drone-part-compass.lovable.app/product/EDC-S01)
-- [EDC-S02](https://drone-part-compass.lovable.app/product/EDC-S02)
 - [EDC-S03](https://drone-part-compass.lovable.app/product/EDC-S03)
 - [EDC-S04](https://drone-part-compass.lovable.app/product/EDC-S04)
 - [EDC-S05](https://drone-part-compass.lovable.app/product/EDC-S05)

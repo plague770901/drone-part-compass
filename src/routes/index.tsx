@@ -1,11 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import heroDrone from "@/assets/mall/drone_sky_hero.png.asset.json";
-import { addToCart } from "@/lib/cart";
-import { SiteShell } from "@/components/site/SiteShell";
-import { allProducts, categories, isHidden, isSoldOut, won, type Product } from "@/lib/shop-products";
+import { createFileRoute } from "@tanstack/react-router";
+import { Fragment } from "react";
+import { SiteShell, CouponBanner } from "@/components/site/SiteShell";
+import { ShopHero } from "@/components/site/ShopHero";
+import { allProducts, isHidden } from "@/lib/shop-products";
+import { ProductCard } from "@/components/site/ProductCard";
+import { PopularProducts } from "@/components/site/PopularProducts";
 import { useShopSettings } from "@/hooks/use-shop-settings";
-import { STORE_URL } from "@/components/site/SiteShell";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,60 +24,22 @@ export const Route = createFileRoute("/")({
 });
 
 function ShopPage() {
-  const [q, setQ] = useState("");
-  const [group, setGroup] = useState<string>("전체");
-  const ver = useShopSettings();
-  const add = (id: string, d: number) => addToCart(id, d);
-  const list = useMemo(() => allProducts.filter((p) => !isHidden(p.id) && (group === "전체" || p.cat === group) && `${p.name} ${p.desc} ${p.cat}`.toLowerCase().includes(q.toLowerCase())), [q, group, ver]);
+  useShopSettings();
+  const list = allProducts.filter((p) => !isHidden(p.id));
+  const collections = [
+    { title: "가장 인기 있는 상품", label: "BEST SELECTION", note: "추천 선정 상품 · 실제 판매 순위 미집계", ids: ["EDC-S03", "EDC-S04", "EDC-S06", "EDC-S05"] },
+    { title: "신제품", label: "NEW COLLECTION", note: "새롭게 소개하는 상품 · 출시일·신규 등록일 확인 전 임시 선정", ids: ["EDC-S09", "EDC-S13", "EDC-S12", "EDC-S15"] },
+    { title: "이달의 프로모션 상품", label: "MONTHLY PICKS", note: "프로모션 후보 상품 · 별도 할인 및 행사 기간 미확정", ids: ["EDC-S07", "EDC-S08", "EDC-S10", "EDC-S11"] },
+  ];
 
   return (
     <SiteShell>
-      <section className="relative isolate overflow-hidden bg-mall-dark text-mall-foreground">
-        <img src={heroDrone.url} alt="푸른 하늘을 비행하는 드론" fetchPriority="high" width={1920} height={1272} className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-mall-dark via-mall-dark/75 to-mall-dark/10" />
-        <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-center px-4 py-16 sm:min-h-[640px]">
-          <p className="text-xs font-semibold tracking-[0.3em] text-mall">EDC DRONE MALL</p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-black leading-[1.1] sm:text-6xl">하늘을 나는 꿈,<br />부품 하나부터<br /><span className="text-mall">이디씨</span>가 함께합니다</h1>
-          <p className="mt-6 max-w-xl text-base opacity-90 sm:text-lg">프레임부터 모터, 프로펠러, FC, 배터리까지. 원하시는 드론의 모든 것을 이디씨드론몰에서 한 번에 찾으세요.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#products" className="rounded-md bg-mall px-6 py-3 text-sm font-bold">부품 둘러보기</a>
-            <a href={STORE_URL} target="_blank" rel="noreferrer" className="rounded-md border border-mall-foreground/50 px-6 py-3 text-sm font-semibold backdrop-blur-sm">스마트스토어 ↗</a>
-          </div>
-          <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-mall-foreground/25 pt-6">
-            <div><dt className="text-xs opacity-70">판매 부품</dt><dd className="mt-1 text-2xl font-black">{allProducts.length}종</dd></div>
-            <div><dt className="text-xs opacity-70">국내 발송</dt><dd className="mt-1 text-2xl font-black">빠른 배송</dd></div>
-            <div><dt className="text-xs opacity-70">조립·수리</dt><dd className="mt-1 text-2xl font-black">상담 가능</dd></div>
-          </dl>
-        </div>
-      </section>
-      <div id="products" className="sticky top-0 z-20 scroll-mt-0 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3">
-          {["전체", ...categories].map((g) => (
-            <button key={g} onClick={() => setGroup(g)} className={`shrink-0 rounded-full px-4 py-1.5 text-sm ${group === g ? "bg-mall text-mall-foreground" : "border border-border hover:border-mall"}`}>{g}</button>
-          ))}
-        </div>
-      </div>
-      <div className="mx-auto max-w-6xl px-4 py-8">
+      <ShopHero />
+      <div id="products" className="mx-auto max-w-6xl scroll-mt-5 px-4 py-8">
         <div>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="부품명·규격 검색" className="w-full rounded-md border-2 border-mall bg-background px-4 py-2.5 text-sm" />
-          {(group === "전체" && !q ? categories : [group === "전체" ? "검색 결과" : group]).map((cat) => {
-            const rows = cat === "검색 결과" ? list : list.filter((p) => p.cat === cat);
-            if (!rows.length) return null;
-            const shown = group === "전체" && !q ? rows.slice(0, 8) : rows;
-            const [hero, ...rest] = shown;
-            if (!hero) return null;
-            return (
-              <section key={cat} className="mt-8">
-                <div className="flex items-end justify-between border-b-2 border-foreground pb-2">
-                  <h2 className="text-xl font-bold">{cat}</h2>
-                  {group === "전체" && !q && <button onClick={() => setGroup(cat)} className="text-xs text-muted-foreground hover:text-mall">전체보기 ({rows.length}) →</button>}
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-                  <ProductCard p={hero} onAdd={() => add(hero.id, 1)} />
-                  {rest.map((p) => <ProductCard key={p.id} p={p} onAdd={() => add(p.id, 1)} />)}
-                </div>
-              </section>
-            );
+          {collections.map((collection) => {
+            const rows = collection.ids.flatMap((id) => { const p = list.find((item) => item.id === id); return p ? [p] : []; });
+            return <Fragment key={collection.title}><section id={collection.label === "MONTHLY PICKS" ? "monthly-picks" : undefined} className="mt-10 scroll-mt-20" aria-label={collection.title}><p className="text-xs font-semibold text-mall">{collection.label}</p><h2 className="mt-2 border-b-2 border-foreground pb-3 text-2xl font-bold">{collection.title}</h2><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{collection.note}</p>{collection.label === "BEST SELECTION" ? <PopularProducts products={rows} /> : <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">{rows.map((p) => <ProductCard key={p.id} p={p} />)}</div>}{rows.length === 0 && <p className="py-6 text-sm text-muted-foreground">상품 준비 중입니다.</p>}</section>{collection.label === "BEST SELECTION" && <CouponBanner />}</Fragment>;
           })}
           {list.length === 0 && <p className="mt-10 text-center text-sm text-muted-foreground">찾는 부품이 없습니다.</p>}
         </div>
@@ -86,23 +48,3 @@ function ShopPage() {
   );
 }
 
-function ProductCard({ p, onAdd }: { p: Product; onAdd: () => void }) {
-  return (
-    <article className={`group flex flex-col overflow-hidden rounded-lg border border-border bg-card`}>
-      <Link to="/product/$id" params={{ id: p.id }} className="relative block aspect-square bg-muted">
-        {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" className="h-full w-full object-cover" /> : (
-          <div className="grid h-full w-full place-items-center p-4 text-center"><span className="text-xl font-black text-muted-foreground/40">{p.cat}</span></div>
-        )}
-        {p.best && <span className="absolute left-2 top-2 rounded bg-mall px-2 py-0.5 text-xs font-bold text-mall-foreground">BEST</span>}
-      </Link>
-      <div className="flex flex-1 flex-col p-3">
-        <Link to="/product/$id" params={{ id: p.id }} className="hover:text-mall"><h3 className="line-clamp-2 text-sm font-medium">{p.name}</h3></Link>
-        <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{p.desc}</p>
-        <div className="mt-auto flex items-center justify-between pt-2">
-          <span className="font-bold">{won(p.price)}</span>
-          {isSoldOut(p.id) ? <span className="rounded bg-muted px-2.5 py-1 text-xs text-muted-foreground">품절</span> : <button onClick={onAdd} className="rounded bg-mall-dark px-2.5 py-1 text-xs text-mall-foreground hover:bg-mall">담기</button>}
-        </div>
-      </div>
-    </article>
-  );
-}
