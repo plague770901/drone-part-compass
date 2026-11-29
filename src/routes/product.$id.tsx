@@ -5,6 +5,7 @@ import { addToCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
@@ -31,12 +32,14 @@ export const Route = createFileRoute("/product/$id")({
         { title }, { name: "description", content: desc },
         { property: "og:title", content: title }, { property: "og:description", content: desc },
         { property: "og:type", content: "product" }, { property: "og:url", content: `${SITE}/product/${params.id}` },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `${SITE}/product/${params.id}` }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({
         "@context": "https://schema.org", "@type": "Product", name: product.name, description: desc,
         brand: { "@type": "Brand", name: "이디씨(EDC)" }, sku: product.id, category: `드론 부품 > ${product.cat}`,
-        offers: { "@type": "Offer", price: product.price, priceCurrency: "KRW" },
+         offers: { "@type": "Offer", price: product.price, priceCurrency: "KRW" },
+         additionalProperty: detail.temporary ? [] : detail.specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
       }) }],
     };
   },
@@ -57,7 +60,7 @@ function ProductPage() {
     <SiteShell>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-2">
         <div className="aspect-square overflow-hidden rounded-lg border border-border bg-muted">
-          {p.photo ? <img src={p.photo} alt={p.name} fetchPriority="high" className="h-full w-full object-cover" /> :
+           {p.photo ? <img src={p.photo} alt={p.name} fetchPriority="high" className="h-full w-full object-contain" /> :
             <div className="grid h-full place-items-center text-3xl font-black text-muted-foreground/40">{p.cat}</div>}
         </div>
         <div>
@@ -71,8 +74,8 @@ function ProductPage() {
             <dt className="text-muted-foreground">상품번호</dt><dd>{p.id}</dd>
           </dl>
           {soldOut ? <p className="mt-6 rounded-md bg-muted py-3 text-center font-bold text-muted-foreground">품절된 상품입니다</p> : <div className="mt-6 grid grid-cols-2 gap-2">
-            <button onClick={() => { addToCart(p.id); toast.success("장바구니에 담았습니다."); }} className="rounded-md border-2 border-mall py-3 font-bold text-mall">장바구니</button>
-            <button onClick={() => setBuy(true)} className="rounded-md bg-mall py-3 font-bold text-mall-foreground">구매하기</button>
+             <Button variant="outline" onClick={() => { addToCart(p.id); toast.success("장바구니에 담았습니다."); }} className="h-12 border-2 border-mall font-bold text-mall">장바구니</Button>
+             <Button onClick={() => setBuy(true)} className="h-12 bg-mall font-bold text-mall-foreground hover:bg-mall/90">구매하기</Button>
           </div>}
         </div>
       </div>
@@ -80,22 +83,22 @@ function ProductPage() {
       <article className="mx-auto max-w-3xl px-5 py-12">
         {d.temporary && <p className="mb-8 rounded-md border border-dashed border-mall p-3 text-center text-sm text-mall">아래 상세 설명은 준비 중인 임시 내용입니다. (1045 프로펠러 예시)</p>}
         <header className="text-center">
-          <Badge variant="secondary" className="tracking-widest">EDC DRONE PARTS</Badge>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">{d.headline}
+           <Badge variant="secondary">EDC DRONE PARTS</Badge>
+           <h2 className="mt-4 text-4xl font-extrabold md:text-5xl">{d.headline}
             <span className="mt-2 block text-2xl font-bold text-muted-foreground">{d.subtitle}</span></h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted-foreground">{d.desc}</p>
         </header>
-        <Card className="mt-12 border-mall/20 bg-muted/50">
-          <CardHeader><CardTitle className="text-lg">한 줄 요약</CardTitle></CardHeader>
-          <CardContent><p className="leading-relaxed">{d.summary}</p></CardContent>
-        </Card>
+         <section className="mt-16 border-y border-mall/20 bg-accent px-5 py-6" aria-labelledby="summary">
+           <h2 id="summary" className="text-lg font-semibold text-accent-foreground">한 줄 요약</h2>
+           <p className="mt-3 leading-relaxed">{d.summary}</p>
+         </section>
         <section className="mt-16 text-center">
-          <h2 className="text-3xl font-extrabold leading-snug tracking-tight">필요한 제품을,<br />한눈에 확인하세요.</h2>
-          <p className="mt-6 font-mono text-5xl font-black tracking-tight text-mall">{d.bigValue}</p>
+           <h2 className="text-3xl font-extrabold leading-snug">필요한 제품을,<br />한눈에 확인하세요.</h2>
+           <p className="mt-6 font-mono text-5xl font-black text-mall">{d.bigValue}</p>
           <p className="mt-2 text-muted-foreground">{d.bigCaption}</p>
         </section>
         <section className="mt-16">
-          <h2 className="text-3xl font-extrabold leading-snug tracking-tight">정밀한 성형으로<br />더 안정적인 비행</h2>
+           <h2 className="text-3xl font-extrabold leading-snug">정밀한 성형으로<br />더 안정적인 비행</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
             {d.features.map(([t, x]) => (
               <li key={t}><Card className="h-full"><CardHeader><CardTitle className="text-base">{t}</CardTitle></CardHeader>
@@ -104,17 +107,17 @@ function ProductPage() {
           </ul>
         </section>
         <section className="mt-16 text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight">나만의 컬러를 선택하세요.</h2>
+           <h2 className="text-3xl font-extrabold">나만의 컬러를 선택하세요.</h2>
           <div className="mt-4 flex justify-center gap-2">{d.colors.map((c) => <Badge key={c} variant="outline">{c}</Badge>)}</div>
         </section>
         <section className="mt-16">
-          <h2 className="text-2xl font-extrabold tracking-tight">제품 사양</h2>
-          <Card className="mt-4"><Table><TableBody>
+           <h2 className="text-2xl font-extrabold">제품 사양</h2>
+           <div className="mt-4 border-y border-border"><Table><TableBody>
             {d.specs.map(([k, v]) => (<TableRow key={k}><TableCell className="w-1/3 bg-muted font-semibold">{k}</TableCell><TableCell>{v}</TableCell></TableRow>))}
-          </TableBody></Table></Card>
+           </TableBody></Table></div>
         </section>
         <section className="mt-16">
-          <h2 className="text-2xl font-extrabold tracking-tight">자주 묻는 질문</h2>
+           <h2 className="text-2xl font-extrabold">자주 묻는 질문</h2>
           <Accordion type="multiple" defaultValue={d.faq.map(([q]) => q)} className="mt-4">
             {d.faq.map(([q, a]) => (
               <AccordionItem key={q} value={q}><AccordionTrigger className="text-left font-bold">Q. {q}</AccordionTrigger>
@@ -123,10 +126,10 @@ function ProductPage() {
           </Accordion>
         </section>
         <Separator className="mt-16" />
-        <Card className="mt-8 bg-muted">
-          <CardHeader><CardTitle className="text-base">사용 시 주의사항</CardTitle></CardHeader>
-          <CardContent><ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">{d.cautions.map((c) => <li key={c}>{c}</li>)}</ul></CardContent>
-        </Card>
+         <section className="mt-8 bg-muted px-5 py-6" aria-labelledby="cautions">
+           <h2 id="cautions" className="text-base font-semibold">사용 시 주의사항</h2>
+           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">{d.cautions.map((c) => <li key={c}>{c}</li>)}</ul>
+         </section>
       </article>
       <Checkout items={[{ p, qty: 1 }]} open={buy} onClose={() => setBuy(false)} onPaid={() => {}} />
     </SiteShell>
