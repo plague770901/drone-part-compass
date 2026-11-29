@@ -11,7 +11,9 @@ export const Route = createFileRoute("/company")({
       { property: "og:description", content: "원하시는 드론의 모든것을 판매 합니다." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://drone-part-compass.lovable.app/company" },
     ],
+    links: [{ rel: "canonical", href: "https://drone-part-compass.lovable.app/company" }],
   }),
   component: CompanyPage,
 });

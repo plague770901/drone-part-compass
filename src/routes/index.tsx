@@ -17,7 +17,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "드론 부품 전문 쇼핑몰 이디씨드론몰" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://drone-part-compass.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://drone-part-compass.lovable.app/" }],
   }),
   component: ShopPage,
 });
@@ -68,6 +70,7 @@ function ShopPage() {
             if (!rows.length) return null;
             const shown = group === "전체" && !q ? rows.slice(0, 8) : rows;
             const [hero, ...rest] = shown;
+            if (!hero) return null;
             return (
               <section key={cat} className="mt-8">
                 <div className="flex items-end justify-between border-b-2 border-foreground pb-2">
@@ -75,7 +78,7 @@ function ShopPage() {
                   {group === "전체" && !q && <button onClick={() => setGroup(cat)} className="text-xs text-muted-foreground hover:text-mall">전체보기 ({rows.length}) →</button>}
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-                  <ProductCard p={hero!} onAdd={() => add(hero!.id, 1)} />
+                  <ProductCard p={hero} onAdd={() => add(hero.id, 1)} />
                   {rest.map((p) => <ProductCard key={p.id} p={p} onAdd={() => add(p.id, 1)} />)}
                 </div>
               </section>

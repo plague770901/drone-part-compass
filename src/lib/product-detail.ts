@@ -1,52 +1,81 @@
-// 제품 상세 내용. 1045 프로펠러(EDC-S03) 내용을 모든 상품에 임시로 사용합니다.
+import parts from "@/data/parts.json";
+import { allProducts, type Product } from "@/lib/shop-products";
+
+export const SHOP_ORIGIN = "https://drone-part-compass.lovable.app";
+type Pair = [string, string];
 export type ProductDetail = {
   temporary: boolean;
   headline: string;
   subtitle: string;
   desc: string;
   summary: string;
-  bigValue: string;
-  bigCaption: string;
-  specs: [string, string][];
-  features: [string, string][];
-  colors: string[];
-  faq: [string, string][];
+  specs: Pair[];
+  features: Pair[];
+  faq: Pair[];
   cautions: string[];
+  notice: string;
+  source: { label: string; url?: string; date?: string };
+  brand?: string;
+  showPropellerReference: boolean;
 };
-
-const base: Omit<ProductDetail, "temporary"> = {
-  headline: "1045 CCW/CW",
-  subtitle: "10인치 드론 프로펠러",
-  desc: "10×4.5인치 1045 드론 프로펠러 CW·CCW 1세트. 화이트·레드·그린 3색, 정밀 성형 블레이드로 진동을 줄인 안정 비행. F450·F550 등 10인치 프롭 쿼드콥터 교체용.",
-  summary: "이디씨 1045 프로펠러는 지름 10인치·피치 4.5인치의 CW/CCW 한 쌍으로, F450·F550 같은 10인치 쿼드콥터의 교체·예비용으로 쓰기 좋은 정밀 성형 프로펠러입니다.",
-  bigValue: "10 inch",
-  bigCaption: "지름 약 254mm · 피치 4.5인치",
-  specs: [
-    ["모델명", "1045 CCW/CW"], ["크기", "10인치 (지름 약 254mm)"], ["피치", "4.5인치"],
-    ["회전 방향", "CW(정회전) 1개 + CCW(역회전) 1개"], ["색상", "화이트 / 레드 / 그린"], ["브랜드", "이디씨(EDC)"],
-  ],
-  features: [
-    ["정밀 균형", "블레이드 무게 편차를 줄여 진동과 소음을 낮춥니다."],
-    ["CW·CCW 한 쌍", "정·역회전이 짝으로 구성되어 바로 장착할 수 있습니다."],
-    ["3가지 컬러", "색을 나눠 달면 비행 중 기체 앞뒤 구분이 쉽습니다."],
-  ],
-  colors: ["화이트", "레드", "그린"],
-  faq: [
-    ["1045 프로펠러는 무슨 뜻인가요?", "앞 두 자리 10은 지름 10인치, 뒤 두 자리 45는 피치 4.5인치를 뜻합니다. 한 바퀴 회전할 때 이론상 4.5인치 전진하는 블레이드 각도입니다."],
-    ["CW와 CCW는 어떻게 구분하나요?", "CW는 시계 방향, CCW는 반시계 방향으로 도는 프로펠러입니다. 쿼드콥터는 대각선 모터끼리 같은 방향으로 회전하므로 CW·CCW를 짝으로 장착해야 합니다."],
-    ["어떤 드론에 맞나요?", "F450, F550 등 10인치 프로펠러를 쓰는 멀티콥터 프레임과 모터에 사용합니다. 구매 전 모터 축 지름과 권장 프롭 크기를 꼭 확인해 주세요."],
-    ["색상을 섞어 써도 되나요?", "네. 앞쪽은 레드, 뒤쪽은 화이트처럼 색을 나누면 비행 중 기체 방향을 쉽게 알아볼 수 있습니다."],
-  ],
-  cautions: [
-    "장착 전 회전 방향(CW/CCW)과 모터 회전 방향이 맞는지 확인하세요.",
-    "시운전 시에는 반드시 프로펠러를 분리한 상태에서 설정하세요.",
-    "파손·변형된 프로펠러는 즉시 교체하세요.",
-  ],
+type CatalogInfo = { model: string; purpose: string; checks: string; specs?: Pair[]; brand?: string; note?: string; sourceId?: string };
+const catalog: Record<string, CatalogInfo> = {
+  "EDC-S01": { model: "전술 밀리터리 가방 블랙", purpose: "헬스·캠핑·등산·바이크 용품을 담는 가방", checks: "가방의 실제 용량, 가로·세로·높이, 수납 구획과 스트랩 구성", specs: [["색상", "블랙"]] },
+  "EDC-S02": { model: "전술 밀리터리 가방 검정색", purpose: "헬스·캠핑·등산·바이크 용품을 담는 가방", checks: "가방의 실제 크기와 용량, 착용 방식과 수납 구성", specs: [["색상", "검정색"]], note: "블랙 가방(EDC-S01)과 별도 상품으로 등록되어 있습니다. 두 상품의 크기·구성 차이는 확인이 필요합니다." },
+  "EDC-S03": { model: "1045 CCW/CW", purpose: "드론 조립·교체용 10×4.5인치 정·역회전 프로펠러", checks: "모터 축 지름, 어댑터 규격, 회전 방향과 모터 제조사의 권장 프로펠러", sourceId: "12943189093", specs: [["지름", "10인치 (25.4cm / 254mm)"], ["피치", "4.5인치 (11.43cm)"], ["회전 방향", "CW 1개 + CCW 1개 (첨부 설명 기준)"], ["재질", "플라스틱·나일론 (첨부 설명 기준)"], ["색상", "확인 필요: 텍스트는 블랙, 상세 이미지에는 화이트·레드·그린 표기"]], note: "첨부 상품정보의 제조사·모델 표기(HOBBYWING / 41135)와 1045 제목이 서로 다릅니다. 브랜드와 판매 색상·구성은 판매자 확인 전 확정하지 않습니다." },
+  "EDC-S04": { model: "41135", brand: "HOBBYWING", purpose: "X11 모터용으로 등록된 Hobbywing 드론 프로펠러", checks: "X11 모터의 세부 모델, 체결 방식, CW/CCW 옵션 및 판매 단위", sourceId: "12943164806", specs: [["제조사", "HOBBYWING"], ["품번", "hobbywing_41135"], ["원산지", "중국 (첨부 상품정보 기준)"], ["대상 모터", "X11 (상품명 기준)"]], note: "첨부 사진은 상품 형태를 참고하는 자료입니다. 사진에 보이는 날개 수가 실제 판매 구성 수량을 의미하지 않습니다." },
+  "EDC-S05": { model: "3090 마운트", brand: "HOBBYWING", purpose: "Hobbywing 3090 프로펠러 장착용으로 등록된 마운트", checks: "마운트의 장착 간격, 나사 규격, 모터와 프로펠러 체결 방식" },
+  "EDC-S06": { model: "3090 X8", brand: "HOBBYWING", purpose: "하비윙 X8용으로 등록된 CW/CCW 접이식 프로펠러", checks: "X8 모터의 세부 모델, 마운트 규격, 정·역회전과 판매 구성", specs: [["형태", "접이식 (상품명 기준)"], ["회전 방향", "CW/CCW (옵션·구성 확인 필요)"]] },
+  "EDC-S07": { model: "3011 X8", brand: "HOBBYWING", purpose: "하비윙 X8용으로 등록된 CW/CCW 접이식 프로펠러", checks: "모터 제조사의 3011 권장 여부, 마운트 규격, 회전 방향과 구성", specs: [["형태", "접이식 (상품명 기준)"], ["회전 방향", "CW/CCW (옵션·구성 확인 필요)"]] },
+  "EDC-S08": { model: "2388 X6", brand: "HOBBYWING", purpose: "농업용 방제드론의 하비윙 X6용으로 등록된 접이식 프로펠러", checks: "X6 모터의 세부 모델, 체결 규격, 회전 방향과 권장 프로펠러", specs: [["형태", "접이식 (상품명 기준)"], ["회전 방향", "CW/CCW (옵션·구성 확인 필요)"]] },
+  "EDC-S09": { model: "VD32 LED 카메라", purpose: "VD32 모델로 등록된 LED 카메라", checks: "전원 전압, 영상 출력 방식, 연결 단자와 장착 치수" },
+  "EDC-S10": { model: "XT60", brand: "AMASS", purpose: "드론 전원 연결 등에 사용하는 암·수 단자 커넥터 플러그", checks: "암·수 구분, 배선 극성, 전선 굵기와 제조사의 정격 전류", specs: [["단자 구분", "암 / 수 (선택 옵션·판매 단위 확인 필요)"]] },
+  "EDC-S11": { model: "일신빠데 1+1", purpose: "일신빠데 1+1 구성으로 등록된 보수용 소모품", checks: "제품 용량, 적용 소재, 경화 조건과 안전자료", specs: [["등록 구성", "1+1 (상품명 기준)"]], note: "드론의 구조·하중 부위를 보수하는 용도로 적합한지는 확인되지 않았습니다." },
+  "EDC-S12": { model: "DJI A3 FC", brand: "DJI", purpose: "농업용 드론 FC로 등록된 DJI A3 비행제어 장치", checks: "기체 구성, 전원·주변장치 연결, 펌웨어와 구성품 목록", note: "EDC-S14와 같은 모델명으로 등록되어 있습니다. 구성품·버전·보증 차이는 확인이 필요합니다." },
+  "EDC-S13": { model: "NAZA M LITE GPS Combo", brand: "DJI", purpose: "자작 드론용으로 등록된 DJI NAZA M LITE GPS Combo 비행제어 장치", checks: "지원 기체, GPS 구성, 전원 연결, 펌웨어와 제조사 설정 절차" },
+  "EDC-S14": { model: "DJI A3 FC", brand: "DJI", purpose: "농업용 드론 FC로 등록된 DJI A3 비행제어 장치", checks: "기체 구성, 전원·주변장치 연결, 펌웨어와 구성품 목록", note: "EDC-S12와 같은 모델명으로 등록되어 있습니다. 구성품·버전·보증 차이는 확인이 필요합니다." },
+  "EDC-S15": { model: "EFT 410P", brand: "EFT", purpose: "농업용 방제드론 10L 프레임키트로 등록된 제품", checks: "프레임 구성품, 탱크 포함 여부, 모터 장착 규격과 조립 공간", specs: [["등록 용량 표기", "10L (상품명 기준)"], ["상품 유형", "프레임키트"]], note: "프레임키트는 완성 드론과 구분됩니다. 모터·FC·배터리 등 포함 여부를 확인해 주세요." },
 };
-
-const details: Record<string, Omit<ProductDetail, "temporary">> = { "EDC-S03": base };
 
 export function getProductDetail(id: string): ProductDetail {
-  const d = details[id];
-  return d ? { ...d, temporary: false } : { ...base, temporary: true };
+  const p = allProducts.find((item) => item.id === id);
+  if (!p) throw new Error("등록되지 않은 상품입니다.");
+  const part = parts.find((item) => item.id === id);
+  const info = catalog[id];
+  const temporary = Boolean(part);
+  const model = info?.model ?? part?.model ?? p.name;
+  const purpose = info?.purpose ?? `${part?.name ?? p.name} 부품`;
+  const checks = info?.checks ?? part?.compat ?? "제조사 규격, 구성품과 장착 조건";
+  const desc = `${p.name}. ${purpose}입니다. ${part ? `예시 규격: ${part.spec}. ` : ""}구매 전 ${checks}을 확인해 주세요.`;
+  const source: ProductDetail["source"] = info?.sourceId
+    ? { label: "네이버 스마트스토어 이디씨드론몰 · 첨부 상품 상세 캡처", url: `https://smartstore.naver.com/edc3307/products/${info.sourceId}`, date: "2026-11-29" }
+    : part ? { label: "사용자 제공 드론 가상부품 255종 자료 (예시)" }
+    : { label: "네이버 스마트스토어 이디씨드론몰 · 제공 상품 목록 캡처", url: "https://smartstore.naver.com/edc3307/best?cp=1", date: "2026-11-27" };
+  return {
+    temporary, headline: model, subtitle: p.cat, desc,
+    summary: `${p.name}은(는) ${purpose}입니다. ${temporary ? "가상 부품 자료를 바탕으로 한 예시 상품으로 실제 판매 규격이 아닙니다." : "상품명과 제공 자료에서 확인 가능한 정보만 안내합니다."}`,
+    specs: [["상품번호", p.id], ["모델·등록명", model], ["분류", p.cat], ...(part ? [["예시 규격", part.spec] as Pair] : info?.specs ?? [])],
+    features: [["등록 용도", purpose], ["구매 전 비교 항목", checks], ["구성 확인", "판매 단위·선택 옵션·동봉품을 확인한 뒤 구매해 주세요."]],
+    faq: [[`${model}은(는) 어떤 상품인가요?`, `${purpose}입니다. ${temporary ? `가상 부품 자료의 예시 규격은 ${part?.spec ?? p.desc}입니다.` : "세부 사양은 아래 제품 사양과 출처를 확인해 주세요."}`],
+      ["제 기체에 바로 사용할 수 있나요?", `${checks}을 비교해야 합니다. 같은 모델명이거나 같은 분류여도 호환을 보장하지 않습니다.`],
+      ["판매 구성과 배송 조건은 어떻게 확인하나요?", `${part ? "실제 판매 구성과 배송 조건은 미확인입니다." : `등록 배송 안내는 '${p.desc}'입니다.`} 옵션과 동봉품은 판매자에게 확인해 주세요. 가상 결제 합계에는 배송비가 반영되지 않습니다.`],
+      ["이 사이트에서 실제 결제가 되나요?", "현재 구매하기는 가상 결제이며 실제 금액이 청구되지 않습니다. 실제 구매는 네이버 스마트스토어의 판매 조건을 확인해 주세요."]],
+    cautions: [`설치·사용 전 ${checks}을 확인하세요.`, "전원을 분리한 상태에서 장착하고 제조사 설명서와 안전수칙을 따르세요.", ...(p.cat === "프로펠러" || p.cat === "추진" ? ["파손·변형된 프로펠러는 사용하지 마세요. 회전 방향을 확인하고 설정 작업 시 프로펠러를 분리하세요."] : [])],
+    notice: info?.note ?? (temporary ? "가상 부품 자료의 예시입니다. 실제 제조사·판매 모델·구성·규격 확인이 필요합니다." : "정확한 치수·재질·구성품·보증 조건은 제공 자료만으로 확인되지 않아 임의로 표기하지 않습니다."),
+    source, ...(info?.brand ? { brand: info.brand } : {}), showPropellerReference: id === "EDC-S03",
+  };
+}
+
+// Do not advertise a real offer: checkout is simulated and live price overrides are client-loaded.
+export function productStructuredData(p: Product, d: ProductDetail) {
+  const url = `${SHOP_ORIGIN}/product/${p.id}`;
+  return { "@context": "https://schema.org", "@graph": [
+    { "@type": "Product", "@id": `${url}#product`, name: p.name, description: d.desc, sku: p.id, category: p.cat, url,
+      ...(d.brand ? { brand: { "@type": "Brand", name: d.brand } } : {}),
+      additionalProperty: d.specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })) },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "이디씨드론몰", item: SHOP_ORIGIN },
+      { "@type": "ListItem", position: 2, name: p.name, item: url },
+    ] },
+  ] };
 }

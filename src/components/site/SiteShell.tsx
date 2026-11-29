@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart, COUPON_CODE, COUPON_DISCOUNT, COUPON_MIN } from "@/lib/cart";
 import { won } from "@/lib/shop-products";
+import { Button } from "@/components/ui/button";
 
 export const STORE_URL = "https://smartstore.naver.com/edc3307/best?cp=1";
 // TODO: 실제 카카오톡 채널 주소로 교체
@@ -24,11 +25,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background pb-24 text-foreground">
       <div className="bg-mall-dark text-mall-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 text-xs">
           <span className="truncate">원하시는 드론의 모든것을 판매 합니다</span>
           <div className="flex shrink-0 gap-3">
+            <Button asChild variant="link" className="h-auto p-0 text-xs text-mall-foreground"><Link to="/mall-admin">관리자</Link></Button>
             {email ? (
               <button onClick={async () => { await supabase.auth.signOut(); toast.success("로그아웃되었습니다."); navigate({ to: "/" }); }} className="opacity-80 hover:opacity-100">로그아웃</button>
             ) : (
@@ -39,8 +41,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </div>
       <header className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-          <Link to="/" className="text-2xl font-black tracking-tight">이디씨<span className="text-mall">드론몰</span></Link>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+          <Link to="/" className="text-2xl font-black">이디씨<span className="text-mall">드론몰</span></Link>
           <nav className="flex items-center gap-5 text-sm font-medium">
             <Link to="/" className="hover:text-mall" activeOptions={{ exact: true }} activeProps={{ className: "text-mall" }}>쇼핑몰</Link>
             <Link to="/company" className="hover:text-mall" activeProps={{ className: "text-mall" }}>회사소개</Link>
@@ -61,12 +63,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
           <div className="sm:text-right">
             <a href={STORE_URL} target="_blank" rel="noreferrer" className="hover:text-mall">네이버 스마트스토어 이디씨드론몰 ↗</a>
-            <p className="mt-2">© 2026 주식회사 이디씨. All rights reserved. · <Link to="/admin" className="hover:text-mall">관리자</Link></p>
+            <p className="mt-2">© 2026 주식회사 이디씨. All rights reserved. · <Link to="/mall-admin" className="hover:text-mall">쇼핑몰 관리자</Link> · <Link to="/admin" className="hover:text-mall">부품 공동관리</Link></p>
           </div>
         </div>
       </footer>
 
-      <div className="fixed bottom-4 right-3 z-40 sm:bottom-auto sm:top-24 flex flex-col gap-2">
+      <div className="fixed bottom-3 right-3 z-40 flex gap-2 rounded-lg border border-border bg-background p-2 shadow-md">
         <a href={KAKAO_CHAT_URL} target="_blank" rel="noreferrer" className="grid w-16 place-items-center gap-0.5 rounded-xl bg-kakao py-2 text-[11px] font-bold text-kakao-foreground shadow-md">
           <MessageCircle className="h-5 w-5" />카톡 상담
         </a>

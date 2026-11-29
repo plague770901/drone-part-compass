@@ -83,11 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "드론 부품 찾기" },
-      { name: "description", content: "드론 조립 부품 검색" },
       { name: "author", content: "주식회사 이디씨" },
-      { property: "og:title", content: "드론 부품 찾기" },
-      { property: "og:description", content: "드론 조립 부품 검색" },
+      { property: "og:site_name", content: "이디씨드론몰" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

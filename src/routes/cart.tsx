@@ -6,7 +6,7 @@ import { addToCart, cartItems, useCart, writeCart } from "@/lib/cart";
 import { won } from "@/lib/shop-products";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "장바구니 | 이디씨드론몰" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "장바구니 | 이디씨드론몰" }, { name: "description", content: "이디씨드론몰 장바구니의 상품 수량과 금액을 확인하고 가상 구매를 진행하세요." }, { property: "og:title", content: "장바구니 | 이디씨드론몰" }, { property: "og:description", content: "장바구니 상품과 수량 확인 및 가상 구매" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: CartPage,
 });
 

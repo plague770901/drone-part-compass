@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SiteShell } from "@/components/site/SiteShell";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "로그인·회원가입 | 이디씨드론몰" }, { name: "description", content: "이디씨드론몰 회원 로그인과 회원가입" }] }),
+  head: () => ({ meta: [{ title: "로그인·회원가입 | 이디씨드론몰" }, { name: "description", content: "이디씨드론몰 회원 로그인과 회원가입" }, { property: "og:title", content: "로그인·회원가입 | 이디씨드론몰" }, { property: "og:description", content: "이디씨드론몰 고객 계정 로그인과 이메일 회원가입" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: LoginPage,
 });
 

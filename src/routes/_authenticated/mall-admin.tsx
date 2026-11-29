@@ -4,13 +4,15 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { loadShopSettings } from "@/hooks/use-shop-settings";
 import { allProducts, categories, getBasePrice, won, type ProductSetting } from "@/lib/shop-products";
+import { getProductDetail } from "@/lib/product-detail";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/mall-admin")({
   beforeLoad: async ({ context }) => {
     const { data } = await supabase.rpc("has_role", { _user_id: (context as { user: { id: string } }).user.id, _role: "admin" });
     if (!data) throw redirect({ to: "/admin" });
   },
-  head: () => ({ meta: [{ title: "쇼핑몰 관리 | EDC 관리자" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "웹사이트·쇼핑몰 관리 | 이디씨드론몰 관리자" }, { name: "description", content: "이디씨드론몰 상품 판매가·품절·숨김, 주문과 상품 상세 정보를 관리하는 관리자 화면입니다." }, { property: "og:title", content: "웹사이트·쇼핑몰 관리 | 이디씨드론몰 관리자" }, { property: "og:description", content: "이디씨드론몰 상품 설정과 주문, 상품 상세 확인을 위한 관리자 화면" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: MallAdmin,
 });
 
@@ -51,7 +53,7 @@ function MallAdmin() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex sm:justify-between">
-        <h1 className="truncate text-2xl font-bold">쇼핑몰 관리</h1>
+        <h1 className="text-2xl font-bold">웹사이트·쇼핑몰 관리</h1>
         <div className="flex flex-wrap gap-2 text-sm">
           <a href="/" target="_blank" rel="noreferrer" className="rounded-md bg-primary px-3 py-1.5 text-primary-foreground">쇼핑몰 열기</a>
           <Link to="/orders" className="rounded-md border border-border px-3 py-1.5">주문 관리</Link>
@@ -59,10 +61,18 @@ function MallAdmin() {
         </div>
       </div>
 
+      <nav aria-label="웹사이트 관리 메뉴" className="mt-6 flex flex-wrap gap-2 border-y border-border py-4">
+        <Button asChild variant="outline"><Link to="/company">회사소개 확인</Link></Button>
+        <Button asChild variant="outline"><Link to="/secretary">AI 경영비서</Link></Button>
+        <Button asChild variant="outline"><Link to="/admin">부품 공동관리</Link></Button>
+        <Button asChild variant="outline"><Link to="/orders">주문 관리</Link></Button>
+      </nav>
+
       <section className="mt-4 rounded-lg border border-border bg-card p-4 text-sm">
         <h2 className="font-bold">접속 주소</h2>
         <p className="mt-1">쇼핑몰: <a className="text-primary underline" href="https://drone-part-compass.lovable.app/" target="_blank" rel="noreferrer">https://drone-part-compass.lovable.app/</a></p>
         <p>관리자: <a className="text-primary underline" href="https://drone-part-compass.lovable.app/admin" target="_blank" rel="noreferrer">https://drone-part-compass.lovable.app/admin</a> (로그인 필요)</p>
+        <p className="break-all">웹사이트 관리: <a className="text-primary underline" href="https://drone-part-compass.lovable.app/mall-admin" target="_blank" rel="noreferrer">https://drone-part-compass.lovable.app/mall-admin</a> (관리자 전용)</p>
       </section>
 
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -90,6 +100,8 @@ function MallAdmin() {
                 <p className="text-xs text-muted-foreground">{p.id} · {p.cat} · 기본가 {won(getBasePrice(p.id))}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                <Button asChild variant="outline" size="sm"><Link to="/product/$id" params={{ id: p.id }}>상세 확인</Link></Button>
+                <span className="text-xs text-muted-foreground">{getProductDetail(p.id).temporary ? "예시 자료 · 검색 제외" : "상품별 설명 적용"}</span>
                 <input aria-label={`${p.id} 판매가`} inputMode="numeric" value={price} placeholder={String(getBasePrice(p.id))} onChange={(e) => setDraft({ ...draft, [p.id]: e.target.value.replace(/\D/g, "") })} className="w-28 rounded border border-input bg-background px-2 py-1" />
                 <button onClick={() => { void save(p.id, { price: price === "" ? null : Number(price) }); setDraft(({ [p.id]: _, ...rest }) => rest); }} className="rounded border border-border px-2 py-1">가격 저장</button>
                 <label className="flex items-center gap-1"><input type="checkbox" checked={s?.sold_out ?? false} onChange={(e) => save(p.id, { sold_out: e.target.checked })} />품절</label>
