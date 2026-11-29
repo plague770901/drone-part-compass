@@ -2,12 +2,13 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Box, Fan, BatteryFull, Cpu, Radio, Compass, Camera, Puzzle, Cable, Gamepad2, Wrench, Cloud, LogOut, Users, type LucideIcon } from "lucide-react";
+import { Box, Fan, BatteryFull, Cpu, Radio, Compass, Camera, Puzzle, Cable, Gamepad2, Wrench, Cloud, LogOut, Users, Store, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { loadAllPhotos, resizeImage } from "@/lib/photo-store";
 import { inventoryQueryOptions } from "@/lib/inventory-query";
 import { importLocalStocks, saveSharedPhoto, saveSharedStock, updateEmployeeRole, updateMyProfile } from "@/lib/inventory.functions";
 import { WeeklySummary } from "@/components/WeeklySummary";
+import { Button } from "@/components/ui/button";
 import { canManageMembers, isValidStockQuantity } from "@/lib/permissions";
 import { supabase } from "@/integrations/supabase/client";
 import propellerPhoto from "@/assets/propeller_black_box.jpg.asset.json";
@@ -271,7 +272,8 @@ function InventoryPage() {
               <p className="font-mono text-xs uppercase tracking-widest text-primary">EDC Drone Parts</p>
               <h1 className="mt-1 text-3xl font-bold text-foreground">드론 부품 찾기</h1>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button asChild variant="outline"><Link to="/"><Store />쇼핑몰로 이동</Link></Button>
               <span className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs text-secondary-foreground">
                 <Cloud className="h-4 w-4" /> {syncState === "saving" ? "저장 중…" : syncState === "error" ? "저장 오류" : "공동 저장됨"}
               </span>

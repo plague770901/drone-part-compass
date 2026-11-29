@@ -6,6 +6,7 @@ import { loadShopSettings } from "@/hooks/use-shop-settings";
 import { allProducts, categories, getBasePrice, won, type ProductSetting } from "@/lib/shop-products";
 import { getProductDetail } from "@/lib/product-detail";
 import { Button } from "@/components/ui/button";
+import { Store } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/mall-admin")({
   beforeLoad: async ({ context }) => {
@@ -59,7 +60,7 @@ function MallAdmin() {
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex sm:justify-between">
         <h1 className="text-2xl font-bold">웹사이트·쇼핑몰 관리</h1>
         <div className="flex flex-wrap gap-2 text-sm">
-          <a href="/" target="_blank" rel="noreferrer" className="rounded-md bg-primary px-3 py-1.5 text-primary-foreground">쇼핑몰 열기</a>
+          <Button asChild><Link to="/"><Store />쇼핑몰로 이동</Link></Button>
           <Link to="/orders" className="rounded-md border border-border px-3 py-1.5">주문 관리</Link>
           <Link to="/admin" className="rounded-md border border-border px-3 py-1.5">관리자 홈</Link>
         </div>
