@@ -13,6 +13,8 @@ import { Separator } from "@/components/ui/separator";
 import { allProducts, isSoldOut, won } from "@/lib/shop-products";
 import { useShopSettings } from "@/hooks/use-shop-settings";
 import { getProductDetail } from "@/lib/product-detail";
+import whiteReference from "@/assets/mall/propeller_1045_white_reference.jpg";
+import colorsReference from "@/assets/mall/propeller_1045_colors_reference.jpg";
 
 const SITE = "https://drone-part-compass.lovable.app";
 
@@ -87,6 +89,10 @@ function ProductPage() {
            <h2 className="mt-4 text-4xl font-extrabold md:text-5xl">{d.headline}
             <span className="mt-2 block text-2xl font-bold text-muted-foreground">{d.subtitle}</span></h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted-foreground">{d.desc}</p>
+          <figure className="mt-8">
+            <img src={whiteReference} alt="AI 생성 참고 이미지: 화이트 1045 프로펠러 한 쌍과 어댑터 링" width={1024} height={1024} loading="lazy" className="mx-auto aspect-square w-full max-w-lg rounded-lg object-contain" />
+            <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">AI 생성 참고 이미지 · 실제 상품의 형태와 구성은 다를 수 있습니다.</figcaption>
+          </figure>
         </header>
          <section className="mt-16 border-y border-mall/20 bg-accent px-5 py-6" aria-labelledby="summary">
            <h2 id="summary" className="text-lg font-semibold text-accent-foreground">한 줄 요약</h2>
@@ -108,6 +114,10 @@ function ProductPage() {
         </section>
         <section className="mt-16 text-center">
            <h2 className="text-3xl font-extrabold">나만의 컬러를 선택하세요.</h2>
+          <figure className="mt-8">
+            <img src={colorsReference} alt="AI 생성 참고 이미지: 화이트·레드·그린 프로펠러 색상 예시" width={1280} height={768} loading="lazy" className="aspect-[5/3] w-full rounded-lg object-contain" />
+            <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">AI 생성 참고 이미지 · 실제 상품의 색상과 형태는 다를 수 있습니다.</figcaption>
+          </figure>
           <div className="mt-4 flex justify-center gap-2">{d.colors.map((c) => <Badge key={c} variant="outline">{c}</Badge>)}</div>
         </section>
         <section className="mt-16">
