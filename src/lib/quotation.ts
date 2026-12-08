@@ -1,3 +1,5 @@
+import { REPRESENTATIVE_NAME, SELLER_NAME, SHOP_NAME } from "@/lib/site-info";
+
 export type QuoteLine = { id: string; name: string; price: number; quantity: number };
 export function quotationTotal(lines: QuoteLine[]) {
   if (lines.length === 0) throw new Error("상품을 한 개 이상 추가해 주세요.");
@@ -17,8 +19,8 @@ export function quotationCsv(institution: string, date: string, lines: QuoteLine
     return `"${safe.replaceAll('"', '""')}"`;
   };
   return "\uFEFF" + [
-    ["이디씨드론몰 견적서 초안", "담당자 확인 전 · 자동 접수되지 않음"],
-    ["수신", institution], ["작성일", date], ["공급자", "주식회사 이디씨"], ["대표자", "남효순"],
+    [`${SHOP_NAME} 견적서 초안`, "담당자 확인 전 · 자동 접수되지 않음 · 가상 회사 정보"],
+    ["수신", institution], ["작성일", date], ["공급자", `${SELLER_NAME} (가상)`], ["대표자", `${REPRESENTATIVE_NAME} (가상)`],
     ["상품번호", "상품명", "수량", "표시 단가(원)", "상품 금액(원)"],
     ...lines.map((line) => [line.id, line.name, line.quantity, line.price, line.price * line.quantity]),
     ["상품 합계(원)", quotationTotal(lines)],

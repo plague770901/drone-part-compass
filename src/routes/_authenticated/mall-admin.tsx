@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authenticated/mall-admin")({
     const { data } = await supabase.rpc("has_role", { _user_id: (context as { user: { id: string } }).user.id, _role: "admin" });
     if (!data) throw redirect({ to: "/admin" });
   },
-  head: () => ({ meta: [{ title: "웹사이트·쇼핑몰 관리 | 이디씨드론몰 관리자" }, { name: "description", content: "이디씨드론몰 상품 판매가·품절·숨김, 주문과 상품 상세 정보를 관리하는 관리자 화면입니다." }, { property: "og:title", content: "웹사이트·쇼핑몰 관리 | 이디씨드론몰 관리자" }, { property: "og:description", content: "이디씨드론몰 상품 설정과 주문, 상품 상세 확인을 위한 관리자 화면" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "웹사이트·쇼핑몰 관리 | 드론세상 관리자" }, { name: "description", content: "드론세상 상품 판매가·품절·숨김, 주문과 상품 상세 정보를 관리하는 관리자 화면입니다." }, { property: "og:title", content: "웹사이트·쇼핑몰 관리 | 드론세상 관리자" }, { property: "og:description", content: "드론세상 상품 설정과 주문, 상품 상세 확인을 위한 관리자 화면" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: MallAdmin,
 });
 

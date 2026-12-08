@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SiteShell } from "@/components/site/SiteShell";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "로그인·회원가입 | 이디씨드론몰" }, { name: "description", content: "이디씨드론몰 회원 로그인과 회원가입" }, { property: "og:title", content: "로그인·회원가입 | 이디씨드론몰" }, { property: "og:description", content: "이디씨드론몰 고객 계정 로그인과 이메일 회원가입" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "로그인·회원가입 | 드론세상" }, { name: "description", content: "드론세상 회원 로그인과 회원가입" }, { property: "og:title", content: "로그인·회원가입 | 드론세상" }, { property: "og:description", content: "드론세상 고객 계정 로그인과 이메일 회원가입" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: LoginPage,
 });
 
@@ -35,7 +35,7 @@ function LoginPage() {
   return (
     <SiteShell>
       <div className="mx-auto max-w-sm px-4 py-14">
-        <h1 className="text-center text-2xl font-black">이디씨<span className="text-mall">드론몰</span></h1>
+        <h1 className="text-center text-2xl font-black">드론<span className="text-mall">세상</span></h1>
         <div className="mt-6 grid grid-cols-2 border-b border-border">
           {(["login", "signup"] as const).map((m) => (
             <button key={m} onClick={() => { setMode(m); setSent(false); }} className={`pb-2 text-sm font-medium ${mode === m ? "border-b-2 border-mall text-mall" : "text-muted-foreground"}`}>{m === "login" ? "로그인" : "회원가입"}</button>

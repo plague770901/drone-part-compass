@@ -10,10 +10,10 @@ import { useShopSettings } from "@/hooks/use-shop-settings";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "이디씨드론몰 | 드론 부품 전문 쇼핑몰" },
-      { name: "description", content: "원하시는 드론의 모든것을 판매 합니다. 프레임·모터·배터리·프로펠러 등 드론 부품을 이디씨드론몰에서 주문하세요." },
-      { property: "og:title", content: "이디씨드론몰" },
-      { property: "og:description", content: "드론 부품 전문 쇼핑몰 이디씨드론몰" },
+      { title: "드론세상 | 드론 부품 전문 쇼핑몰" },
+      { name: "description", content: "드론 부품부터 조립·교체까지 필요한 부품을 쉽게 찾는 드론세상. 프레임·모터·프로펠러·비행제어 부품을 확인하세요." },
+      { property: "og:title", content: "드론세상" },
+      { property: "og:description", content: "드론 부품 전문 쇼핑몰 드론세상" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://drone-part-compass.lovable.app/" },

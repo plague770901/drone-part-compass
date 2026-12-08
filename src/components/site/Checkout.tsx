@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { won, type Product } from "@/lib/shop-products";
 import { couponDiscount } from "@/lib/cart";
+import { SELLER_NAME } from "@/lib/site-info";
 
 type Item = { p: Product; qty: number };
 
@@ -74,7 +75,7 @@ export function Checkout({ items, open, onClose, onPaid }: { items: Item[]; open
           ))}
         </div>
         {method === "카드" && <input value={card} onChange={(e) => setCard(e.target.value)} placeholder="카드 번호 (예: 1234 5678 9012 3456)" className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />}
-        {method === "계좌이체" && <p className="mt-2 text-sm text-muted-foreground">가상 계좌: 이디씨은행 000-0000-0000 (예금주 주식회사 이디씨)</p>}
+        {method === "계좌이체" && <p className="mt-2 text-sm text-muted-foreground">가상 계좌: 드론세상은행 000-0000-0000 (예금주 {SELLER_NAME} · 가상 정보)</p>}
         {method === "간편결제" && <p className="mt-2 text-sm text-muted-foreground">간편결제 앱 승인을 가상으로 진행합니다.</p>}
         <div className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
           <p className="flex justify-between"><span>상품 합계</span><span>{won(subtotal)}</span></p>

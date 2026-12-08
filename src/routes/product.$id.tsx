@@ -13,6 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import { allProducts, isHidden, isSoldOut, won } from "@/lib/shop-products";
 import { useShopSettings } from "@/hooks/use-shop-settings";
 import { getProductDetail, productStructuredData, SHOP_ORIGIN } from "@/lib/product-detail";
+import { SELLER_NAME } from "@/lib/site-info";
 import whiteReference from "@/assets/mall/propeller_1045_white_reference.jpg";
 import colorsReference from "@/assets/mall/propeller_1045_colors_reference.jpg";
 
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/product/$id")({
     return { product, detail: getProductDetail(product.id) };
   },
   head: ({ params, loaderData }) => {
-    const title = loaderData ? `${loaderData.product.name} · ${params.id} | 이디씨드론몰` : "상품 정보 확인 불가 | 이디씨드론몰";
+    const title = loaderData ? `${loaderData.product.name} · ${params.id} | 드론세상` : "상품 정보 확인 불가 | 드론세상";
     const desc = loaderData?.detail.desc ?? "요청하신 상품 정보를 확인할 수 없습니다.";
     return {
       meta: [
@@ -64,7 +65,7 @@ function ProductPage() {
             <p className="mt-6 text-3xl font-black">{won(current.price)}</p>
             <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
             <Separator className="my-5" />
-            <dl className="grid grid-cols-[80px_minmax(0,1fr)] gap-y-2 text-sm"><dt className="text-muted-foreground">판매자</dt><dd>주식회사 이디씨</dd><dt className="text-muted-foreground">등록명</dt><dd>{d.headline}</dd></dl>
+            <dl className="grid grid-cols-[80px_minmax(0,1fr)] gap-y-2 text-sm"><dt className="text-muted-foreground">판매자</dt><dd>{SELLER_NAME} (가상)</dd><dt className="text-muted-foreground">등록명</dt><dd>{d.headline}</dd></dl>
             {soldOut ? <p className="mt-6 bg-muted py-3 text-center font-bold text-muted-foreground">품절된 상품입니다</p> : <div className="mt-6 grid grid-cols-2 gap-2">
               <Button variant="outline" onClick={() => { addToCart(p.id); toast.success("장바구니에 담았습니다."); }} className="h-12 border-mall font-bold text-mall"><ShoppingCart />장바구니</Button>
               <Button onClick={() => setBuy(true)} className="h-12 bg-mall font-bold text-mall-foreground hover:bg-mall/90">구매하기</Button>

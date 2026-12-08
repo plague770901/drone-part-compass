@@ -14,9 +14,9 @@ export const Route = createFileRoute("/products")({
     page: Number.isInteger(Number(search["page"])) && Number(search["page"]) > 0 ? Number(search["page"]) : 1,
   }),
   head: () => ({ meta: [
-    { title: "전체상품·드론 부품 카테고리 | 이디씨드론몰" },
-    { name: "description", content: "프로펠러, 모터·마운트, FC·비행제어, 프레임과 카메라 등 이디씨드론몰 드론 부품을 카테고리별로 찾아보세요." },
-    { property: "og:title", content: "드론 부품 전체상품 | 이디씨드론몰" },
+    { title: "전체상품·드론 부품 카테고리 | 드론세상" },
+    { name: "description", content: "프로펠러, 모터·마운트, FC·비행제어, 프레임과 카메라 등 드론세상 드론 부품을 카테고리별로 찾아보세요." },
+    { property: "og:title", content: "드론 부품 전체상품 | 드론세상" },
     { property: "og:description", content: "드론 부품 카테고리별 상품 목록과 모델 검색" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     { property: "og:url", content: "https://drone-part-compass.lovable.app/products" },

@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
+import { SELLER_NAME } from "@/lib/site-info";
 
 function NotFoundComponent() {
   return (
@@ -83,8 +84,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: "주식회사 이디씨" },
-      { property: "og:site_name", content: "이디씨드론몰" },
+      { name: "author", content: `${SELLER_NAME} (가상)` },
+      { property: "og:site_name", content: "드론세상" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

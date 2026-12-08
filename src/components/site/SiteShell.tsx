@@ -6,14 +6,15 @@ import { supabase } from "@/integrations/supabase/client";
 import { useCart, COUPON_CODE, COUPON_DISCOUNT, COUPON_MIN } from "@/lib/cart";
 import { won, categories } from "@/lib/shop-products";
 import { Button } from "@/components/ui/button";
+import { BUSINESS_ADDRESS, REPRESENTATIVE_NAME, SELLER_NAME, SHOP_NAME, SHOP_NAME_EN, STORE_URL, VIRTUAL_COMPANY_NOTICE } from "@/lib/site-info";
 
-export const STORE_URL = "https://smartstore.naver.com/edc3307/best?cp=1";
+export { STORE_URL } from "@/lib/site-info";
 // TODO: 실제 카카오톡 채널 주소로 교체
 export const KAKAO_CHAT_URL = "https://pf.kakao.com/";
 const CouponContext = createContext<(() => void) | null>(null);
 export function CouponBanner() {
   const open = useContext(CouponContext);
-  return <section aria-label="쿠폰받기 배너" className="my-10 border-y border-mall/20 bg-mall text-mall-foreground"><div className="flex flex-wrap items-center justify-between gap-5 px-5 py-8 sm:px-8"><div><p className="text-xs font-semibold">EDC DRONE MALL COUPON</p><h2 className="mt-2 text-2xl font-black">쿠폰 받고 부품 준비하세요</h2><p className="mt-3 text-sm">{won(COUPON_MIN)} 이상 구매 시 {won(COUPON_DISCOUNT)} 할인</p><p className="mt-2 text-xs opacity-80">자사몰 가상 결제에 적용되는 쿠폰입니다.</p></div><Button onClick={() => open?.()} variant="outline" className="h-12 border-mall-foreground bg-mall-foreground px-6 font-bold text-mall hover:bg-mall-foreground/90 hover:text-mall"><Ticket />쿠폰받기</Button></div></section>;
+  return <section aria-label="쿠폰받기 배너" className="my-10 border-y border-mall/20 bg-mall text-mall-foreground"><div className="flex flex-wrap items-center justify-between gap-5 px-5 py-8 sm:px-8"><div><p className="text-xs font-semibold">{SHOP_NAME_EN} COUPON</p><h2 className="mt-2 text-2xl font-black">쿠폰 받고 부품 준비하세요</h2><p className="mt-3 text-sm">{won(COUPON_MIN)} 이상 구매 시 {won(COUPON_DISCOUNT)} 할인</p><p className="mt-2 text-xs opacity-80">자사몰 가상 결제에 적용되는 쿠폰입니다.</p></div><Button onClick={() => open?.()} variant="outline" className="h-12 border-mall-foreground bg-mall-foreground px-6 font-bold text-mall hover:bg-mall-foreground/90 hover:text-mall"><Ticket />쿠폰받기</Button></div></section>;
 }
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -35,7 +36,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <CouponContext.Provider value={() => setCoupon(true)}><div className="min-h-screen bg-background pb-24 pr-24 text-foreground sm:pr-32">
       <div className="bg-mall-dark text-mall-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 text-xs">
-          <span className="truncate">원하시는 드론의 모든것을 판매 합니다</span>
+          <span className="truncate">{SHOP_NAME} · 시연용 가상 회사 정보</span>
           <div className="flex shrink-0 gap-3">
             <Button asChild variant="link" className="h-auto p-0 text-xs text-mall-foreground"><Link to="/mall-admin">관리자</Link></Button>
             {email ? (
@@ -43,13 +44,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ) : (
               <Link to="/login" className="opacity-80 hover:opacity-100">로그인 · 회원가입</Link>
             )}
-            <a href={STORE_URL} target="_blank" rel="noreferrer" className="hidden opacity-80 hover:opacity-100 sm:inline">스마트스토어 ↗</a>
+            <a href={STORE_URL} target="_blank" rel="noreferrer" className="hidden opacity-80 hover:opacity-100 sm:inline">스마트스토어(가상) ↗</a>
           </div>
         </div>
       </div>
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-          <Link to="/" className="text-2xl font-black">이디씨<span className="text-mall">드론몰</span></Link>
+          <Link to="/" className="text-2xl font-black">드론<span className="text-mall">세상</span></Link>
           <form role="search" className="order-last flex w-full min-w-0 items-center border-b-2 border-mall sm:order-none sm:max-w-sm sm:flex-1" onSubmit={(event) => { event.preventDefault(); void navigate({ to: "/products", search: { category: "", q: query.trim(), sort: "recommended", page: 1 } }); }}><input aria-label="상품 검색" placeholder="상품명·모델번호 검색" value={query} onChange={(e) => setQuery(e.target.value)} className="min-w-0 flex-1 bg-background px-2 py-2 text-sm outline-none" /><Button type="submit" variant="ghost" size="icon" aria-label="검색"><Search className="h-5 w-5" /></Button></form>
           <nav className="flex items-center gap-5 text-sm font-medium">
             <Link to="/" className="hover:text-mall" activeOptions={{ exact: true }} activeProps={{ className: "text-mall" }}>쇼핑몰</Link>
@@ -67,13 +68,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t border-border bg-muted/40">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-8 text-xs text-muted-foreground sm:grid-cols-2">
           <div>
-            <p className="text-sm font-bold text-foreground">이디씨드론몰</p>
-            <p className="mt-2">상호명 주식회사 이디씨 · 대표자 남효순</p>
-            <p>강원특별자치도 평창군 대관령면</p>
+            <p className="text-sm font-bold text-foreground">{SHOP_NAME}</p>
+            <p className="mt-2">상호명 {SELLER_NAME} (가상) · 대표자 {REPRESENTATIVE_NAME} (가상)</p>
+            <p>사업자 주소 {BUSINESS_ADDRESS} (가상)</p>
+            <p className="mt-2 max-w-md leading-relaxed">{VIRTUAL_COMPANY_NOTICE}</p>
           </div>
           <div className="sm:text-right">
-            <a href={STORE_URL} target="_blank" rel="noreferrer" className="hover:text-mall">네이버 스마트스토어 이디씨드론몰 ↗</a>
-            <p className="mt-2">© 2026 주식회사 이디씨. All rights reserved. · <Link to="/mall-admin" className="hover:text-mall">쇼핑몰 관리자</Link> · <Link to="/admin" className="hover:text-mall">부품 공동관리</Link></p>
+            <a href={STORE_URL} target="_blank" rel="noreferrer" className="hover:text-mall">{SHOP_NAME} 스마트스토어(가상 링크) ↗</a>
+            <p className="mt-2">© 2026 {SELLER_NAME} (가상). All rights reserved. · <Link to="/mall-admin" className="hover:text-mall">쇼핑몰 관리자</Link> · <Link to="/admin" className="hover:text-mall">부품 공동관리</Link></p>
           </div>
         </div>
       </footer>
@@ -98,7 +100,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       {coupon && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" onClick={() => setCoupon(false)}>
           <div className="w-full max-w-xs rounded-lg bg-card p-5 text-center" onClick={(e) => e.stopPropagation()}>
-            <p className="text-sm text-muted-foreground">이디씨드론몰 할인 쿠폰</p>
+            <p className="text-sm text-muted-foreground">드론세상 할인 쿠폰</p>
             <p className="mt-2 text-3xl font-black text-mall">{won(COUPON_DISCOUNT)}</p>
             <p className="mt-1 text-xs text-muted-foreground">{won(COUPON_MIN)} 이상 구매 시 사용</p>
             <p className="mt-4 rounded-md border-2 border-dashed border-mall py-2 font-mono text-lg font-bold">{COUPON_CODE}</p>

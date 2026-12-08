@@ -13,5 +13,8 @@ describe("상품별 자동 견적서", () => {
     const csv = quotationCsv("=1+1", "2026-11-29", [{ id: "EDC-S03", name: "1045", price: 1900, quantity: 10 }]);
     expect(csv).toContain('"\'=1+1"');
     expect(csv).toContain('"19000"');
+    expect(csv).toContain('"주식회사 드론세상 (가상)"');
+    expect(csv).toContain('"김하늘 (가상)"');
+    expect(csv).not.toContain("주식회사 이디씨");
   });
 });

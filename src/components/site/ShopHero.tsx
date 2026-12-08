@@ -10,7 +10,7 @@ import drone from "@/assets/mall/drone_sky_hero.png.asset.json";
 const slides = [
   { image: monthly, alt: "드론 프레임과 모터, 프로펠러, 비행제어 부품의 AI 생성 참고 사진", eyebrow: "MONTHLY PROMOTION", title: "이달의 프로모션", desc: "드론 조립과 교체에 필요한 부품을 만나보세요.", note: "프로모션 후보 상품 · 별도 할인 및 행사 기간 미확정", action: "이달의 상품 보기", caption: "AI 생성 참고 이미지 · 실제 판매 구성과 다를 수 있습니다." },
   { image: classroom, alt: "교육용 드론을 조립하는 AI 생성 참고 사진", eyebrow: "SCHOOL & ACADEMY", title: "학교·학원 단체구입", desc: "필요한 상품과 수량을 선택하고, 우리 기관의 견적서 초안을 준비하세요.", note: "재고·견적·납품 가능 일정은 상담 후 확인됩니다.", action: "견적서 요청", caption: "AI 생성 참고 이미지 · 실제 교육 현장 사진이 아닙니다." },
-  { image: drone.url, alt: "푸른 하늘을 비행하는 드론", eyebrow: "EDC DRONE MALL", title: "드론 제작의 시작", desc: "프레임부터 모터, 프로펠러, 비행제어 부품까지. 이디씨드론몰에서 찾아보세요.", note: "드론 조립·교체용 부품", action: "부품 둘러보기", caption: "" },
+  { image: drone.url, alt: "푸른 하늘을 비행하는 드론", eyebrow: "DRONE WORLD", title: "드론 제작의 시작", desc: "프레임부터 모터, 프로펠러, 비행제어 부품까지. 드론세상에서 찾아보세요.", note: "드론 조립·교체용 부품", action: "부품 둘러보기", caption: "" },
 ];
 
 export function ShopHero() {
@@ -36,14 +36,14 @@ export function ShopHero() {
     const interval = window.setInterval(() => { if (!document.hidden) api.scrollNext(); }, 5000);
     return () => window.clearInterval(interval);
   }, [api, paused, interacting, reduceMotion]);
-  return <Carousel opts={{ loop: true }} setApi={setApi} aria-label="이디씨드론몰 프로모션" className="bg-mall-dark text-mall-foreground" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
+  return <Carousel opts={{ loop: true }} setApi={setApi} aria-label="드론세상 프로모션" className="bg-mall-dark text-mall-foreground" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
     <CarouselContent className="ml-0">{slides.map((slide, index) => <CarouselItem key={slide.title} className="pl-0" aria-label={`${index + 1} / ${slides.length}`} aria-hidden={selected !== index} inert={selected !== index}>
       <section className="relative isolate flex h-[500px] items-center overflow-hidden sm:h-[520px]">
         <img src={slide.image} alt={slide.alt} width={1600} height={800} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} className="absolute inset-0 -z-10 h-full w-full object-cover object-[65%_center]" />
         <div className="absolute inset-0 -z-10 bg-mall-dark/10" />
         <div className="hero-copy mx-auto w-full max-w-6xl px-5 pb-16 pt-8 sm:px-8">
           <p className="text-xs font-semibold">{slide.eyebrow}</p>
-          {index === 0 ? <><h1 className="mt-3 text-lg font-bold">이디씨드론몰</h1><h2 className="mt-2 text-3xl font-black leading-tight sm:text-5xl">{slide.title}</h2></> : <h2 className="mt-5 text-3xl font-black leading-tight sm:text-5xl">{slide.title}</h2>}
+          {index === 0 ? <><h1 className="mt-3 text-lg font-bold">드론세상</h1><h2 className="mt-2 text-3xl font-black leading-tight sm:text-5xl">{slide.title}</h2></> : <h2 className="mt-5 text-3xl font-black leading-tight sm:text-5xl">{slide.title}</h2>}
           <p className="mt-5 max-w-lg text-sm leading-relaxed sm:text-lg">{slide.desc}</p>
           <p className="mt-3 max-w-lg text-xs leading-relaxed opacity-80">{slide.note}</p>
           <Button asChild className="mt-6 h-auto min-h-11 max-w-full whitespace-normal bg-mall px-5 py-3 text-sm font-bold text-mall-foreground hover:bg-mall/90">

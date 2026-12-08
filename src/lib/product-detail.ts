@@ -55,9 +55,9 @@ export function getProductDetail(id: string): ProductDetail {
   const checks = info?.checks ?? part?.compat ?? "제조사 규격, 구성품과 장착 조건";
   const desc = `${p.name}. ${purpose}입니다. ${part ? `예시 규격: ${part.spec}. ` : ""}구매 전 ${checks}을 확인해 주세요.`;
   const source: ProductDetail["source"] = info?.sourceId
-    ? { label: "네이버 스마트스토어 이디씨드론몰 · 첨부 상품 상세 캡처", url: `https://smartstore.naver.com/edc3307/products/${info.sourceId}`, date: "2026-11-29" }
+    ? { label: "제공된 네이버 스마트스토어 상품 상세 캡처", url: `https://smartstore.naver.com/edc3307/products/${info.sourceId}`, date: "2026-11-29" }
     : part ? { label: "사용자 제공 드론 가상부품 255종 자료 (예시)" }
-    : { label: "네이버 스마트스토어 이디씨드론몰 · 제공 상품 목록 캡처", url: "https://smartstore.naver.com/edc3307/best?cp=1", date: "2026-11-27" };
+    : { label: "제공된 네이버 스마트스토어 상품 목록 캡처", url: "https://smartstore.naver.com/edc3307/best?cp=1", date: "2026-11-27" };
   return {
     temporary, headline: model, subtitle: p.cat, desc,
     summary: `${p.name}은(는) ${purpose}입니다. ${temporary ? "가상 부품 자료를 바탕으로 한 예시 상품으로 실제 판매 규격이 아닙니다." : "상품명과 제공 자료에서 확인 가능한 정보만 안내합니다."}`,
@@ -67,7 +67,7 @@ export function getProductDetail(id: string): ProductDetail {
       ...(info?.faq ?? []),
       ["제 기체에 바로 사용할 수 있나요?", `${checks}을 비교해야 합니다. 같은 모델명이거나 같은 분류여도 호환을 보장하지 않습니다.`],
       ["판매 구성과 배송 조건은 어떻게 확인하나요?", `${part ? "실제 판매 구성과 배송 조건은 미확인입니다." : `등록 배송 안내는 '${p.desc}'입니다.`} 옵션과 동봉품은 판매자에게 확인해 주세요. 가상 결제 합계에는 배송비가 반영되지 않습니다.`],
-      ["이 사이트에서 실제 결제가 되나요?", "현재 구매하기는 가상 결제이며 실제 금액이 청구되지 않습니다. 실제 구매는 네이버 스마트스토어의 판매 조건을 확인해 주세요."]],
+      ["이 사이트에서 실제 결제가 되나요?", "현재 구매하기는 가상 결제이며 실제 금액이 청구되지 않습니다. 스마트스토어 링크도 시연용 가상 링크이므로 실제 구매처와 판매 조건은 별도로 확인해 주세요."]],
     cautions: [`설치·사용 전 ${checks}을 확인하세요.`, "전원을 분리한 상태에서 장착하고 제조사 설명서와 안전수칙을 따르세요.", ...(p.cat === "프로펠러" || p.cat === "추진" ? ["파손·변형된 프로펠러는 사용하지 마세요. 회전 방향을 확인하고 설정 작업 시 프로펠러를 분리하세요."] : [])],
     notice: info?.note ?? (temporary ? "가상 부품 자료의 예시입니다. 실제 제조사·판매 모델·구성·규격 확인이 필요합니다." : "정확한 치수·재질·구성품·보증 조건은 제공 자료만으로 확인되지 않아 임의로 표기하지 않습니다."),
     source, ...(info?.brand ? { brand: info.brand } : {}), showPropellerReference: id === "EDC-S03",
@@ -85,7 +85,7 @@ export function productStructuredData(p: Product, d: ProductDetail) {
       ...(d.source.date ? { dateModified: d.source.date } : {}),
       additionalProperty: d.specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })) },
     { "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "이디씨드론몰", item: SHOP_ORIGIN },
+      { "@type": "ListItem", position: 1, name: "드론세상", item: SHOP_ORIGIN },
       { "@type": "ListItem", position: 2, name: p.name, item: url },
     ] },
   ] };

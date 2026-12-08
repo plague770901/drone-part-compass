@@ -34,7 +34,7 @@ export const partProducts: Product[] = (parts as Part[])
   .filter((p) => p.price > 0)
   .map((p) => ({ id: p.id, name: `${p.name} ${p.model}`, desc: p.spec, price: p.price, group: "부품" as const, cat: p.cat, photo: photos[p.id] }));
 
-// 네이버 스마트스토어 이디씨드론몰 판매 상품 (2026-11-27 캡처 기준)
+// 제공된 네이버 스마트스토어 판매 상품 (2026-11-27 캡처 기준)
 export const storeProducts: Product[] = [
   { id: "EDC-S03", name: "[국내발송] 1045 CCW/CW 프로펠러", desc: "배송비 4,000원", price: 1900, group: "부품", cat: "프로펠러", photo: s03.url, best: true },
   { id: "EDC-S04", name: "[국내발송] Hobbywing 드론 프로펠러 41135 X11 모터 프로펠러", desc: "배송비 4,000원", price: 93900, group: "부품", cat: "프로펠러", photo: s04.url, best: true },
